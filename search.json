@@ -1,0 +1,98 @@
+[
+  {
+    "title": "把个人主页做成博客",
+    "description": "从一页个人介绍开始，重新整理课程资料、项目和写作的入口。",
+    "url": "/posts/site-relaunch/",
+    "tags": [
+      "站点更新"
+    ],
+    "date": "2026-12-01",
+    "category": "essays",
+    "category_label": "随笔杂谈"
+  },
+  {
+    "title": "一个引人注目的标题",
+    "description": "一篇从理论与实践谈到《老无所依》、道德判断和人的欲望的随笔。",
+    "url": "/posts/an-eye-catching-title/",
+    "tags": [
+      "电影",
+      "哲学",
+      "旧作"
+    ],
+    "date": "2025-11-03",
+    "category": "essays",
+    "category_label": "随笔杂谈"
+  },
+  {
+    "title": "避免重复踩坑：VS Code 与 Conda",
+    "description": "一篇关于 VS Code Remote SSH 连接失败、Git Bash 找不到 Conda 的旧笔记。",
+    "url": "/posts/vscode-remote-ssh-conda/",
+    "tags": [
+      "VS Code",
+      "Conda"
+    ],
+    "date": "2024-11-25",
+    "category": "notes",
+    "category_label": "学习笔记"
+  },
+  {
+    "title": "A Look into the Past",
+    "description": "中国科学技术大学 2022 年秋季计算机视觉课程项目，尝试将历史画面与当前画面结合。",
+    "url": "/posts/a-look-into-the-past/",
+    "tags": [
+      "计算机视觉",
+      "Python"
+    ],
+    "date": "2022-12-02",
+    "category": "projects",
+    "category_label": "项目"
+  },
+  {
+    "title": "死亡与幸福",
+    "description": "哲学导论 HS1571 的主题报告，来自旧主页的课程作品。",
+    "url": "/posts/death-and-happiness/",
+    "tags": [
+      "哲学",
+      "课程资料"
+    ],
+    "date": "2022-10-22",
+    "category": "notes",
+    "category_label": "学习笔记"
+  },
+  {
+    "title": "运筹学基础课程速览",
+    "description": "来自旧主页的 CS4012 运筹学基础课程速览，附原始 PDF。",
+    "url": "/posts/operations-research-summary/",
+    "tags": [
+      "运筹学",
+      "课程资料"
+    ],
+    "date": "2022-10-22",
+    "category": "notes",
+    "category_label": "学习笔记"
+  },
+  {
+    "title": "选择",
+    "description": "从两棵树写到一个路口。",
+    "url": "/posts/choice/",
+    "tags": [
+      "原创诗",
+      "旧作"
+    ],
+    "date": "2021-05-12",
+    "category": "poems",
+    "category_label": "现代诗"
+  },
+  {
+    "title": "等一朵花",
+    "description": "我的第一首诗，写于 2021 年春天。",
+    "url": "/posts/waiting-for-a-flower/",
+    "tags": [
+      "原创诗",
+      "旧作"
+    ],
+    "date": "2021-04-10",
+    "category": "poems",
+    "category_label": "现代诗"
+  }
+]

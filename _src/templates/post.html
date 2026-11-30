@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block main %}
+<main id="main" class="shell reading-page">
+  {% if post.category == 'poems' %}
+  <a class="text-link back-link" href="/poetry/">{{ icon('back') }} 现代诗</a>
+  {% elif post.category == 'essays' %}
+  <a class="text-link back-link" href="/essays/">{{ icon('back') }} 随笔杂谈</a>
+  {% else %}
+  <a class="text-link back-link" href="/archive/">{{ icon('back') }} 文章归档</a>
+  {% endif %}
+  <article>
+    <header class="page-heading article-heading">
+      <div class="post-meta"><time datetime="{{ post.date }}">{{ post.date }}</time><span class="meta-dot" aria-hidden="true"></span><span class="post-category">{{ categories[post.category] }}</span></div>
+      <h1>{{ post.title }}</h1>
+      <p>{{ post.description }}</p>
+    </header>
+    <div class="prose{% if post.category == 'poems' %} verse{% endif %}">{{ post.body }}</div>
+    {% if post.tags %}
+    <ul class="tags" aria-label="文章标签">
+      {% for tag in post.tags %}<li>{{ tag }}</li>{% endfor %}
+    </ul>
+    {% endif %}
+  </article>
+  {% if newer_post or older_post %}
+  <nav class="article-nav" aria-label="相邻文章">
+    {% if newer_post %}<a href="{{ newer_post.url }}"><span>{{ icon('back') }} 较新</span>{{ newer_post.title }}</a>{% endif %}
+    {% if older_post %}<a href="{{ older_post.url }}"><span>较早 {{ icon('next') }}</span>{{ older_post.title }}</a>{% endif %}
+  </nav>
+  {% endif %}
+</main>
+{% endblock %}

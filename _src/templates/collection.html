@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block main %}
+<main id="main" class="shell reading-page collection-page {{ collection_key }}-page">
+  <header class="page-heading">
+    <div class="collection-mark" aria-hidden="true">{{ '诗' if collection_key == 'poems' else '文' }}</div>
+    <h1>{{ collection_title }}</h1>
+    <p>{{ collection_description }}</p>
+  </header>
+  {% if collection_posts %}
+  <div class="post-list">
+    {% for item in collection_posts %}
+    <article class="post-row">
+      <div class="post-meta"><time datetime="{{ item.date }}">{{ item.date }}</time></div>
+      <h2><a href="{{ item.url }}">{{ item.title }} {{ icon('next') }}</a></h2>
+      <p>{{ item.description }}</p>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p>这个栏目还没有文章。</p>
+  {% endif %}
+  {% if collection_key == 'poems' %}
+  <a class="text-link all-posts" href="https://www.cnblogs.com/coco02/p/16926544.html">查看博客园诗作目录 {{ icon('external') }}</a>
+  {% endif %}
+</main>
+{% endblock %}

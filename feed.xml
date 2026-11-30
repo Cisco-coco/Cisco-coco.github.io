@@ -1,0 +1,74 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Cisco 的笔记</title>
+    <link>https://cisco-coco.github.io/</link>
+    <description>许嘉诚的个人博客，收录技术笔记、课程项目、现代诗和随笔。</description>
+    <language>zh-CN</language>
+    <atom:link href="https://cisco-coco.github.io/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>把个人主页做成博客</title>
+      <link>https://cisco-coco.github.io/posts/site-relaunch/</link>
+      <guid>https://cisco-coco.github.io/posts/site-relaunch/</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+      <description>从一页个人介绍开始，重新整理课程资料、项目和写作的入口。</description>
+      <category>随笔杂谈</category>
+    </item>
+    <item>
+      <title>一个引人注目的标题</title>
+      <link>https://cisco-coco.github.io/posts/an-eye-catching-title/</link>
+      <guid>https://cisco-coco.github.io/posts/an-eye-catching-title/</guid>
+      <pubDate>Mon, 03 Nov 2025 00:00:00 GMT</pubDate>
+      <description>一篇从理论与实践谈到《老无所依》、道德判断和人的欲望的随笔。</description>
+      <category>随笔杂谈</category>
+    </item>
+    <item>
+      <title>避免重复踩坑：VS Code 与 Conda</title>
+      <link>https://cisco-coco.github.io/posts/vscode-remote-ssh-conda/</link>
+      <guid>https://cisco-coco.github.io/posts/vscode-remote-ssh-conda/</guid>
+      <pubDate>Mon, 25 Nov 2024 00:00:00 GMT</pubDate>
+      <description>一篇关于 VS Code Remote SSH 连接失败、Git Bash 找不到 Conda 的旧笔记。</description>
+      <category>学习笔记</category>
+    </item>
+    <item>
+      <title>A Look into the Past</title>
+      <link>https://cisco-coco.github.io/posts/a-look-into-the-past/</link>
+      <guid>https://cisco-coco.github.io/posts/a-look-into-the-past/</guid>
+      <pubDate>Fri, 02 Dec 2022 00:00:00 GMT</pubDate>
+      <description>中国科学技术大学 2022 年秋季计算机视觉课程项目，尝试将历史画面与当前画面结合。</description>
+      <category>项目</category>
+    </item>
+    <item>
+      <title>死亡与幸福</title>
+      <link>https://cisco-coco.github.io/posts/death-and-happiness/</link>
+      <guid>https://cisco-coco.github.io/posts/death-and-happiness/</guid>
+      <pubDate>Sat, 22 Oct 2022 00:00:00 GMT</pubDate>
+      <description>哲学导论 HS1571 的主题报告，来自旧主页的课程作品。</description>
+      <category>学习笔记</category>
+    </item>
+    <item>
+      <title>运筹学基础课程速览</title>
+      <link>https://cisco-coco.github.io/posts/operations-research-summary/</link>
+      <guid>https://cisco-coco.github.io/posts/operations-research-summary/</guid>
+      <pubDate>Sat, 22 Oct 2022 00:00:00 GMT</pubDate>
+      <description>来自旧主页的 CS4012 运筹学基础课程速览，附原始 PDF。</description>
+      <category>学习笔记</category>
+    </item>
+    <item>
+      <title>选择</title>
+      <link>https://cisco-coco.github.io/posts/choice/</link>
+      <guid>https://cisco-coco.github.io/posts/choice/</guid>
+      <pubDate>Wed, 12 May 2021 00:00:00 GMT</pubDate>
+      <description>从两棵树写到一个路口。</description>
+      <category>现代诗</category>
+    </item>
+    <item>
+      <title>等一朵花</title>
+      <link>https://cisco-coco.github.io/posts/waiting-for-a-flower/</link>
+      <guid>https://cisco-coco.github.io/posts/waiting-for-a-flower/</guid>
+      <pubDate>Sat, 10 Apr 2021 00:00:00 GMT</pubDate>
+      <description>我的第一首诗，写于 2021 年春天。</description>
+      <category>现代诗</category>
+    </item>
+  </channel>
+</rss>
