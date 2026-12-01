@@ -1,0 +1,45 @@
+@import url("https://giscus.app/themes/light.css");
+
+main {
+  color-scheme: light;
+  color: var(--color-fg-default);
+  --color-fg-default: #272b27;
+  --color-fg-muted: #555f58;
+  --color-fg-subtle: var(--color-fg-muted);
+  --color-canvas-default: #fffbf4;
+  --color-canvas-overlay: var(--color-canvas-default);
+  --color-canvas-inset: #f5f1e8;
+  --color-canvas-subtle: #eee9df;
+  --color-border-default: #827b6d;
+  --color-border-muted: #d9d4c7;
+  --color-neutral-muted: var(--color-canvas-subtle);
+  --color-accent-fg: #764323;
+  --color-accent-emphasis: var(--color-accent-fg);
+  --color-accent-muted: var(--color-border-default);
+  --color-accent-subtle: #f1e4d2;
+
+  --color-btn-text: var(--color-fg-default);
+  --color-btn-bg: var(--color-canvas-default);
+  --color-btn-border: var(--color-border-default);
+  --color-btn-hover-bg: var(--color-canvas-inset);
+  --color-btn-hover-border: var(--color-accent-fg);
+  --color-btn-active-bg: var(--color-canvas-subtle);
+  --color-btn-active-border: var(--color-accent-fg);
+  --color-btn-selected-bg: var(--color-accent-subtle);
+  --color-btn-primary-text: var(--color-canvas-default);
+  --color-btn-primary-bg: #315b4c;
+  --color-btn-primary-border: var(--color-btn-primary-bg);
+  --color-btn-primary-hover-bg: #28493d;
+  --color-btn-primary-hover-border: var(--color-btn-primary-hover-bg);
+  --color-btn-primary-selected-bg: var(--color-btn-primary-hover-bg);
+  --color-btn-primary-disabled-text: var(--color-fg-muted);
+  --color-btn-primary-disabled-bg: #e6ebe1;
+  --color-btn-primary-disabled-border: var(--color-border-muted);
+
+  --color-action-list-item-default-hover-bg: var(--color-canvas-subtle);
+  --color-segmented-control-bg: var(--color-canvas-inset);
+  --color-segmented-control-button-bg: var(--color-canvas-default);
+  --color-segmented-control-button-selected-border: var(--color-border-default);
+  --color-social-reaction-bg-hover: var(--color-btn-primary-disabled-bg);
+  --color-social-reaction-bg-reacted-hover: var(--color-accent-subtle);
+}

@@ -50,7 +50,10 @@ function setupDiscussion() {
 
   const origin = 'https://giscus.app';
   const frame = () => mount.querySelector('iframe.giscus-frame');
-  const theme = () => document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+  const theme = () => {
+    const mode = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+    return `https://cisco-coco.github.io/assets/giscus-${mode}.css`;
+  };
   let state = 'idle';
   let timeout;
   let script;

@@ -1,0 +1,45 @@
+@import url("https://giscus.app/themes/dark.css");
+
+main {
+  color-scheme: dark;
+  color: var(--color-fg-default);
+  --color-fg-default: #f1e9dc;
+  --color-fg-muted: #b4c0c6;
+  --color-fg-subtle: var(--color-fg-muted);
+  --color-canvas-default: #202a34;
+  --color-canvas-overlay: var(--color-canvas-default);
+  --color-canvas-inset: #171e25;
+  --color-canvas-subtle: #26323d;
+  --color-border-default: #697c89;
+  --color-border-muted: #394752;
+  --color-neutral-muted: var(--color-border-muted);
+  --color-accent-fg: #e4ba8b;
+  --color-accent-emphasis: var(--color-accent-fg);
+  --color-accent-muted: var(--color-border-default);
+  --color-accent-subtle: #392f2c;
+
+  --color-btn-text: var(--color-fg-default);
+  --color-btn-bg: var(--color-canvas-default);
+  --color-btn-border: var(--color-border-default);
+  --color-btn-hover-bg: var(--color-canvas-inset);
+  --color-btn-hover-border: var(--color-accent-fg);
+  --color-btn-active-bg: var(--color-canvas-subtle);
+  --color-btn-active-border: var(--color-accent-fg);
+  --color-btn-selected-bg: var(--color-accent-subtle);
+  --color-btn-primary-text: var(--color-canvas-inset);
+  --color-btn-primary-bg: #acd0be;
+  --color-btn-primary-border: var(--color-btn-primary-bg);
+  --color-btn-primary-hover-bg: #c3ded0;
+  --color-btn-primary-hover-border: var(--color-btn-primary-hover-bg);
+  --color-btn-primary-selected-bg: var(--color-btn-primary-hover-bg);
+  --color-btn-primary-disabled-text: var(--color-fg-muted);
+  --color-btn-primary-disabled-bg: #263c3a;
+  --color-btn-primary-disabled-border: var(--color-border-muted);
+
+  --color-action-list-item-default-hover-bg: var(--color-canvas-subtle);
+  --color-segmented-control-bg: var(--color-canvas-inset);
+  --color-segmented-control-button-bg: var(--color-canvas-default);
+  --color-segmented-control-button-selected-border: var(--color-border-default);
+  --color-social-reaction-bg-hover: var(--color-btn-primary-disabled-bg);
+  --color-social-reaction-bg-reacted-hover: var(--color-accent-subtle);
+}
