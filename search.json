@@ -1,5 +1,17 @@
 [
   {
+    "title": "现代诗写作杂谈 · 第 1 讲　意象",
+    "description": "谈古典诗与现代诗里的意象关系，以及意象如何随诗展开。",
+    "url": "/posts/modern-poetry-01-imagery/",
+    "tags": [
+      "现代诗写作杂谈",
+      "意象"
+    ],
+    "date": "2026-12-01",
+    "category": "essays",
+    "category_label": "随笔杂谈"
+  },
+  {
     "title": "把个人主页做成博客",
     "description": "从一页个人介绍开始，重新整理课程资料、项目和写作的入口。",
     "url": "/posts/site-relaunch/",
