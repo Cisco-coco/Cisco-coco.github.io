@@ -1,5 +1,18 @@
 [
   {
+    "title": "那封没写完的回信，叫AI",
+    "description": "一次深夜与 AI 的问答，引出对童年、亲情和好奇心的回望。",
+    "url": "/posts/ai-the-unfinished-reply/",
+    "tags": [
+      "AI",
+      "亲情",
+      "随笔"
+    ],
+    "date": "2026-12-01",
+    "category": "essays",
+    "category_label": "随笔杂谈"
+  },
+  {
     "title": "食欲、性欲和暴力",
     "description": "从电影与文学中的食欲、性欲和暴力，谈文明如何约束这些冲动。",
     "url": "/posts/appetite-desire-and-violence/",
@@ -25,6 +38,43 @@
     "category_label": "随笔杂谈"
   },
   {
+    "title": "巨龙",
+    "description": "一则关于屠龙、守护与告别的故事。",
+    "url": "/posts/dragon-story/",
+    "tags": [
+      "小说",
+      "寓言"
+    ],
+    "date": "2026-12-01",
+    "category": "essays",
+    "category_label": "随笔杂谈"
+  },
+  {
+    "title": "她想死，也想去巴黎：我们的叙事里缺失的个体关怀",
+    "description": "从文学与电影谈普通人的生命经验为何值得被书写。",
+    "url": "/posts/individual-care-in-narratives/",
+    "tags": [
+      "文学",
+      "电影",
+      "叙事"
+    ],
+    "date": "2026-12-01",
+    "category": "essays",
+    "category_label": "随笔杂谈"
+  },
+  {
+    "title": "湖心亭",
+    "description": "一段始于辩论赛的关系，以及一场关于学历和标签的争执。",
+    "url": "/posts/lake-heart-pavilion/",
+    "tags": [
+      "短篇小说",
+      "校园"
+    ],
+    "date": "2026-12-01",
+    "category": "essays",
+    "category_label": "随笔杂谈"
+  },
+  {
     "title": "现代诗写作杂谈 · 第 1 讲　意象",
     "description": "谈古典诗与现代诗里的意象关系，以及意象如何随诗展开。",
     "url": "/posts/modern-poetry-01-imagery/",
@@ -42,6 +92,30 @@
     "url": "/posts/site-relaunch/",
     "tags": [
       "站点更新"
+    ],
+    "date": "2026-12-01",
+    "category": "essays",
+    "category_label": "随笔杂谈"
+  },
+  {
+    "title": "关于一个幸运者对不幸者的愧怍",
+    "description": "从斑马线上停下来的车辆，想到那些容易被视为理所当然的照顾。",
+    "url": "/posts/the-guilt-of-the-fortunate/",
+    "tags": [
+      "生活",
+      "随笔"
+    ],
+    "date": "2026-12-01",
+    "category": "essays",
+    "category_label": "随笔杂谈"
+  },
+  {
+    "title": "小夏的梦",
+    "description": "一个从早餐店开始，在记忆与梦境间辗转的故事。",
+    "url": "/posts/xiaoxias-dream/",
+    "tags": [
+      "小说",
+      "梦境"
     ],
     "date": "2026-12-01",
     "category": "essays",
