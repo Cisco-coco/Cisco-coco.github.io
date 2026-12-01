@@ -174,7 +174,6 @@ kbd { padding: 0 4px; border: 1px solid var(--line); border-radius: 4px; font: .
 .article-page .back-link { margin-bottom: 18px; }
 .article-heading .post-meta { margin-bottom: 11px; }
 .article-heading h1 { font-size: clamp(2rem, 5.4vw, 3.4rem); }
-.article-heading .publication-note { margin-top: 9px; font-size: .78rem; }
 .archive-page .page-heading .text-link { margin-top: 10px; }
 .prose { font-size: 1rem; line-height: 1.95; overflow-wrap: anywhere; }
 .prose p, .prose ul, .prose ol, .prose pre, .prose blockquote { margin: 0 0 1.25em; }

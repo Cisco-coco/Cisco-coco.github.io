@@ -7,4 +7,4 @@ category = "reading"
 tags = ["诗摘", "杨智诚"]
 +++
 
-- [原收藏页（博客园）](https://www.cnblogs.com/coco02/p/17719810.html)
+- [查看原收藏](https://www.cnblogs.com/coco02/p/17719810.html)

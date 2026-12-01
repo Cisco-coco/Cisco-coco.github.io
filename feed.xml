@@ -7,6 +7,22 @@
     <language>zh-CN</language>
     <atom:link href="https://cisco-coco.github.io/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>食欲、性欲和暴力</title>
+      <link>https://cisco-coco.github.io/posts/appetite-desire-and-violence/</link>
+      <guid>https://cisco-coco.github.io/posts/appetite-desire-and-violence/</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+      <description>从电影与文学中的食欲、性欲和暴力，谈文明如何约束这些冲动。</description>
+      <category>随笔杂谈</category>
+    </item>
+    <item>
+      <title>生活的尽头是虚无吗</title>
+      <link>https://cisco-coco.github.io/posts/does-life-end-in-nothingness/</link>
+      <guid>https://cisco-coco.github.io/posts/does-life-end-in-nothingness/</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+      <description>从我们聊起的电影和追逐的身份，回到生活本身。</description>
+      <category>随笔杂谈</category>
+    </item>
+    <item>
       <title>现代诗写作杂谈 · 第 1 讲　意象</title>
       <link>https://cisco-coco.github.io/posts/modern-poetry-01-imagery/</link>
       <guid>https://cisco-coco.github.io/posts/modern-poetry-01-imagery/</guid>
@@ -61,14 +77,6 @@
       <pubDate>Tue, 02 Jun 2026 00:00:00 GMT</pubDate>
       <description>我的心就像是没锁门的房间</description>
       <category>现代诗</category>
-    </item>
-    <item>
-      <title>一个引人注目的标题</title>
-      <link>https://cisco-coco.github.io/posts/an-eye-catching-title/</link>
-      <guid>https://cisco-coco.github.io/posts/an-eye-catching-title/</guid>
-      <pubDate>Mon, 03 Nov 2025 14:57:00 GMT</pubDate>
-      <description>一篇从理论与实践谈到《老无所依》、道德判断和人的欲望的随笔。</description>
-      <category>随笔杂谈</category>
     </item>
     <item>
       <title>避免重复踩坑</title>
@@ -339,7 +347,7 @@
       <link>https://cisco-coco.github.io/posts/death-and-happiness/</link>
       <guid>https://cisco-coco.github.io/posts/death-and-happiness/</guid>
       <pubDate>Sat, 22 Oct 2022 00:00:00 GMT</pubDate>
-      <description>哲学导论 HS1571 的主题报告，来自旧主页的课程作品。</description>
+      <description>哲学导论 HS1571 的主题报告。</description>
       <category>学习笔记</category>
     </item>
     <item>
@@ -347,7 +355,7 @@
       <link>https://cisco-coco.github.io/posts/operations-research-summary/</link>
       <guid>https://cisco-coco.github.io/posts/operations-research-summary/</guid>
       <pubDate>Sat, 22 Oct 2022 00:00:00 GMT</pubDate>
-      <description>来自旧主页的 CS4012 运筹学基础课程速览，附原始 PDF。</description>
+      <description>CS4012 运筹学基础课程速览，附 PDF。</description>
       <category>学习笔记</category>
     </item>
     <item>

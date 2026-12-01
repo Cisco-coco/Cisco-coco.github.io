@@ -22,7 +22,6 @@
       {% if post.subtitle %}<p>{{ post.subtitle }}</p>{% endif %}
       {% if post.category != 'poems' %}
       <p>{{ post.description }}</p>
-      {% if post.published %}<p class="publication-note">原发布于博客园 · <time datetime="{{ post.published.isoformat() }}">{{ post.published.date().isoformat() }}</time></p>{% endif %}
       {% endif %}
       <div class="article-tools" role="group" aria-label="文章操作">
         <a class="article-action" href="#discussion">{{ icon('comment') }} 评论与点赞</a>
