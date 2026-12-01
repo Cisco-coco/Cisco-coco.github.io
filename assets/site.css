@@ -1,6 +1,7 @@
 :root {
   color-scheme: light;
   --paper: #f8f6f0;
+  --reading-paper: #fcfaf5;
   --panel: #f0ede4;
   --ink: #252822;
   --muted: #64665d;
@@ -18,6 +19,7 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
   --paper: #1b201b;
+  --reading-paper: #212621;
   --panel: #242a23;
   --ink: #eeeae1;
   --muted: #b1b5a8;
@@ -32,6 +34,7 @@
   :root:not([data-theme="light"]) {
     color-scheme: dark;
     --paper: #1b201b;
+    --reading-paper: #212621;
     --panel: #242a23;
     --ink: #eeeae1;
     --muted: #b1b5a8;
@@ -89,18 +92,21 @@ kbd { padding: 0 4px; border: 1px solid var(--line); border-radius: 4px; font: .
 .masthead h1 { margin: 9px 0 10px; font: 700 clamp(2.8rem, 6.6vw, 5.65rem)/1.14 var(--serif); letter-spacing: -.035em; }
 .masthead h1 span { font-style: italic; letter-spacing: -.06em; }
 .masthead-description { color: var(--muted); font-size: clamp(.94rem, 1.8vw, 1.04rem); letter-spacing: .045em; }
-.cover { position: relative; overflow: hidden; border-radius: 15px; background: var(--panel); }
+.cover { position: relative; overflow: hidden; border-radius: 15px; background: var(--panel); box-shadow: 0 10px 28px #151b1414; }
 .cover img { width: 100%; height: clamp(160px, 27.4vw, 330px); object-fit: cover; object-position: 52% 52%; }
 .cover figcaption { position: absolute; inset: auto auto 13px 15px; border-radius: 5px; padding: 3px 8px; background: #1a211bbb; color: #fff8ee; font-size: .6875rem; letter-spacing: .04em; }
 .cover figcaption span { margin: 0 2px; }
 .collections-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 17px; margin-top: 20px; }
 .collection-card { display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; min-height: 88px; padding: 14px 18px; border: 1px solid var(--line); border-radius: 11px; background: var(--panel); }
+.poetry-card { background: var(--green-surface); }
+.essays-card { background: var(--accent-surface); }
 .collection-card:hover { border-color: var(--accent); }
 .poetry-card:hover { border-color: var(--green); }
 .collection-card > svg { color: var(--muted); transition: transform .15s ease; }
 .collection-card:hover > svg { transform: translateX(3px); }
 .collection-mark { display: grid; place-items: center; width: 43px; height: 43px; border-radius: 8px; color: var(--accent); background: var(--accent-surface); font: 700 1.25rem/1 var(--serif); }
 .poetry-card .collection-mark, .poems-page .collection-mark { color: var(--green); background: var(--green-surface); }
+.collection-card .collection-mark { background: var(--reading-paper); }
 .collection-card h2, .aside-card h2 { font: 700 1.13rem/1.4 var(--serif); }
 .collection-card p { color: var(--muted); font-size: .8125rem; }
 
@@ -152,7 +158,20 @@ kbd { padding: 0 4px; border: 1px solid var(--line); border-radius: 4px; font: .
 .archive-list a svg { width: 15px; height: 15px; }
 .collection-page .page-heading { margin-bottom: 0; }
 .collection-group-heading { margin-top: 28px; color: var(--green); font: 700 1.5rem/1.4 var(--serif); }
+.chapter-nav { display: flex; flex-wrap: wrap; gap: 7px; padding: 18px 0 7px; }
+.chapter-link { display: inline-flex; align-items: center; justify-content: center; min-height: 38px; padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px; color: var(--green); font: .8rem/1.5 var(--mono); }
+.chapter-link:hover { border-color: var(--green); background: var(--green-surface); }
+.chapter { margin-top: 14px; padding: 16px 22px; border: 1px solid var(--line); border-radius: 12px; background: var(--reading-paper); scroll-margin-top: 18px; }
+.chapter .collection-group-heading { margin: 0 0 2px; }
+.chapter-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 25px; }
+.chapter-list .post-row { padding: 13px 0 11px; }
+.chapter-list .post-row a svg { color: var(--green); }
+.chapter-list .post-row:only-child { grid-column: 1 / -1; border-bottom: 0; }
 .back-link { margin-bottom: 25px; }
+.article-page { width: min(820px, calc(100% - 88px)); }
+.article-page > article { padding: clamp(22px, 4.6vw, 44px) clamp(22px, 6vw, 58px); border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: 12px; background: var(--reading-paper); }
+.poetry-article > article { border-top-color: var(--green); }
+.article-page .back-link { margin-bottom: 18px; }
 .article-heading .post-meta { margin-bottom: 11px; }
 .article-heading h1 { font-size: clamp(2rem, 5.4vw, 3.4rem); }
 .article-heading .publication-note { margin-top: 9px; font-size: .78rem; }
@@ -172,8 +191,32 @@ kbd { padding: 0 4px; border: 1px solid var(--line); border-radius: 4px; font: .
 .verse { padding-top: 6px; }
 .verse blockquote { border-color: var(--green); color: var(--ink); font: 400 1.125rem/2.1 var(--serif); }
 .verse img { max-width: min(100%, 400px); }
+.poetry-article .verse { max-width: 34em; padding-top: 0; font: 400 clamp(1.075rem, 2.6vw, 1.2rem)/2.05 var(--serif); }
+.poetry-article .verse p { margin-bottom: 1.5em; }
+.poetry-article .verse p:last-child { margin-bottom: 0; }
 .tags { display: flex; gap: 8px; flex-wrap: wrap; list-style: none; padding: 0; margin: 26px 0 0; }
 .tags li { padding: 3px 8px; border-radius: 4px; background: var(--panel); color: var(--muted); font-size: .75rem; }
+.reading-progress { position: fixed; z-index: 10; inset: 0 0 auto; height: 3px; opacity: 0; pointer-events: none; transition: opacity .15s ease; }
+.reading-progress.is-active { opacity: 1; }
+.reading-progress-fill { display: block; width: 100%; height: 100%; background: var(--green); transform: scaleX(0); transform-origin: left center; }
+.article-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; margin: 18px 0 0; }
+.article-action { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 42px; padding: 5px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--reading-paper); color: var(--ink); font-size: .85rem; }
+.article-action:hover { border-color: var(--accent); color: var(--accent); }
+.article-action svg { width: 17px; height: 17px; }
+.copy-status, .discussion-status { color: var(--muted); font-size: .8125rem; }
+.discussion-panel { margin-top: 25px; padding: clamp(17px, 3vw, 28px); border: 1px solid var(--line); border-radius: 12px; background: var(--panel); scroll-margin-top: 18px; }
+.discussion-heading h2 { margin-bottom: 4px; font: 700 1.4rem/1.4 var(--serif); }
+.discussion-heading p { color: var(--muted); font-size: .875rem; }
+.discussion-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 14px; }
+.discussion-controls button { min-height: 42px; padding: 5px 12px; border: 1px solid var(--green); border-radius: 8px; background: var(--green-surface); color: var(--green); font-weight: 650; font-size: .85rem; }
+.discussion-controls button:hover:not(:disabled) { color: var(--ink); }
+.discussion-controls button:disabled { cursor: progress; opacity: .75; }
+.discussion-controls a { color: var(--accent); font-size: .85rem; }
+.discussion-controls a:hover { text-decoration: underline; text-underline-offset: .23em; }
+.discussion-status:not(:empty) { margin-top: 9px; }
+.discussion-panel .giscus, .discussion-panel .giscus-frame { width: 100%; }
+.discussion-panel .giscus-frame { display: block; border: 0; }
+.discussion-panel .giscus:not(:empty) { margin-top: 14px; }
 .article-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 30px; }
 .article-nav a { display: flex; flex-direction: column; gap: 4px; border: 1px solid var(--line); border-radius: 8px; padding: 12px; overflow-wrap: anywhere; }
 .article-nav a:hover { border-color: var(--accent); }
@@ -227,6 +270,12 @@ kbd { padding: 0 4px; border: 1px solid var(--line); border-radius: 4px; font: .
   .section-heading { gap: 8px; }
   .home-aside { margin-top: 14px; }
   .reading-page { padding-block: 36px 60px; }
+  .article-page { width: calc(100% - 28px); }
+  .article-page > article { padding: 22px 19px; }
+  .chapter-nav { padding-top: 13px; }
+  .chapter { padding: 14px 16px; }
+  .chapter-list { grid-template-columns: 1fr; }
+  .article-action, .discussion-controls button { min-height: 44px; }
 }
 @media (max-width: 375px) {
   .collection-card { grid-template-columns: 1fr auto; }

@@ -36,4 +36,8 @@ tags = ["示例"]
 
 《蜗牛集》诗作使用 `book_order` 按集内顺序呈现。原文只注明年份时，诗作 `date` 可填四位年份。有副题的诗可用 `subtitle`。隐藏的学习笔记及配图保存在 `.github/drafts/`，其中的 README 说明了恢复发布的步骤。
 
+## 文章讨论
+
+留言、回复和点赞由 Giscus 保存到这个仓库的 GitHub Discussions，在 Announcements 分类管理。站点按文章路径匹配讨论，调整标题时可沿用原讨论。`giscus.json` 将嵌入来源限制在博客的正式网址。
+
 编辑文章或 `_src/templates/` 中的模板后，运行 `python _src/build.py`，并将源码与生成文件一起提交到 `main`。GitHub Pages 从 `main` 根目录发布。RSS、搜索索引和站点地图也由同一命令重新生成。

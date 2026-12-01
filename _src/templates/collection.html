@@ -1,4 +1,15 @@
 {% extends 'base.html' %}
+{% macro collection_row(item, grouped, show_description) %}
+    <article class="post-row">
+      {% if item.book_order != 0 %}<div class="post-meta"><time datetime="{{ item.date }}">{{ item.date }}</time></div>{% endif %}
+      {% if grouped %}
+      <h3><a href="{{ item.url }}">{{ item.title }} {{ icon('next') }}</a></h3>
+      {% else %}
+      <h2><a href="{{ item.url }}">{{ item.title }} {{ icon('next') }}</a></h2>
+      {% endif %}
+      {% if show_description %}<p>{{ item.description }}</p>{% endif %}
+    </article>
+{% endmacro %}
 {% block main %}
 <main id="main" class="shell reading-page collection-page {{ collection_key }}-page">
   <header class="page-heading">
@@ -6,22 +17,30 @@
     <h1>{{ collection_title }}</h1>
     <p>{{ collection_description }}</p>
   </header>
+  {% if collection_key == 'poems' and collection_groups|length > 1 %}
+  <nav class="chapter-nav" aria-label="诗集章节">
+    <span>目录</span>
+    {% for group_label, items in collection_groups if group_label %}
+    <a class="chapter-link" href="#chapter-{{ group_label }}">{{ group_label }}</a>
+    {% endfor %}
+  </nav>
+  {% endif %}
   <div class="post-list">
     {% for group_label, items in collection_groups %}
-    {% if group_label %}<h2 class="collection-group-heading">{{ group_label }}</h2>{% endif %}
-    {% for item in items %}
-    <article class="post-row">
-      {% if item.book_order != 0 %}<div class="post-meta"><time datetime="{{ item.date }}">{{ item.date }}</time></div>{% endif %}
-      {% if group_label %}
-      <h3><a href="{{ item.url }}">{{ item.title }} {{ icon('next') }}</a></h3>
-      {% else %}
-      <h2><a href="{{ item.url }}">{{ item.title }} {{ icon('next') }}</a></h2>
-      {% endif %}
-      {% if collection_key != 'poems' %}<p>{{ item.description }}</p>{% endif %}
-    </article>
+    {% if group_label %}
+    <section class="chapter" id="chapter-{{ group_label }}" aria-labelledby="heading-{{ group_label }}">
+      <h2 class="collection-group-heading" id="heading-{{ group_label }}">{{ group_label }}</h2>
+      <div class="chapter-list">
+        {% for item in items %}{{ collection_row(item, true, false) }}{% endfor %}
+      </div>
+    </section>
     {% else %}
-    <p>这个栏目还没有文章。</p>
-    {% endfor %}
+      {% for item in items %}
+        {{ collection_row(item, false, collection_key != 'poems') }}
+      {% else %}
+        <p>这个栏目还没有文章。</p>
+      {% endfor %}
+    {% endif %}
     {% endfor %}
   </div>
   {% if collection_key == 'poems' %}

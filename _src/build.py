@@ -19,6 +19,12 @@ ROOT = SOURCE.parent
 SITE_URL = "https://cisco-coco.github.io"
 SITE_TITLE = "Cisco 的笔记"
 SITE_DESCRIPTION = "Cisco 的个人博客，收录技术笔记、课程项目、现代诗和随笔。"
+DISCUSSIONS = {
+    "repo": "Cisco-coco/Cisco-coco.github.io",
+    "repo_id": "R_kgDOINVCZA",
+    "category": "Announcements",
+    "category_id": "DIC_kwDOINVCZM4DMY9q",
+}
 CATEGORIES = {
     "notes": "学习笔记", "projects": "项目", "poems": "现代诗",
     "essays": "随笔杂谈", "reading": "阅读收藏",
@@ -243,6 +249,7 @@ def generate(posts: list[Post]) -> dict[str, str]:
             f"{post.title} · {SITE_TITLE}",
             post.description,
             post=post,
+            discussions=DISCUSSIONS,
             previous_post=reading_order[reading_index - 1] if reading_index else None,
             next_post=reading_order[reading_index + 1] if reading_index + 1 < len(reading_order) else None,
         )
