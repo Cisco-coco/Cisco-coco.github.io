@@ -154,6 +154,8 @@ kbd { padding: 0 4px; border: 1px solid var(--line); border-radius: 4px; font: .
 .back-link { margin-bottom: 25px; }
 .article-heading .post-meta { margin-bottom: 11px; }
 .article-heading h1 { font-size: clamp(2rem, 5.4vw, 3.4rem); }
+.article-heading .publication-note { margin-top: 9px; font-size: .78rem; }
+.archive-page .page-heading .text-link { margin-top: 10px; }
 .prose { font-size: 1rem; line-height: 1.95; overflow-wrap: anywhere; }
 .prose p, .prose ul, .prose ol, .prose pre, .prose blockquote { margin: 0 0 1.25em; }
 .prose h2, .prose h3, .prose h4 { margin: 1.4em 0 .55em; font-family: var(--serif); line-height: 1.5; }
@@ -161,9 +163,14 @@ kbd { padding: 0 4px; border: 1px solid var(--line); border-radius: 4px; font: .
 .prose code { padding: .15em .3em; border-radius: 4px; background: var(--panel); font-family: var(--mono); font-size: .9em; }
 .prose pre { overflow: auto; padding: 1em; border-radius: 8px; background: var(--panel); }
 .prose pre code { padding: 0; }
+.prose table { display: block; overflow-x: auto; border-collapse: collapse; margin: 0 0 1.25em; font-size: .9rem; }
+.prose th, .prose td { border: 1px solid var(--line); padding: .3em .65em; text-align: left; }
+.prose th { background: var(--panel); }
+.prose img { height: auto; margin-block: .6em; border-radius: 6px; }
 .prose blockquote { padding: 0 0 0 1em; border-left: 2px solid var(--line); color: var(--muted); }
 .verse { padding-top: 6px; }
 .verse blockquote { border-color: var(--green); color: var(--ink); font: 400 1.125rem/2.1 var(--serif); }
+.verse img { max-width: min(100%, 400px); }
 .tags { display: flex; gap: 8px; flex-wrap: wrap; list-style: none; padding: 0; margin: 26px 0 0; }
 .tags li { padding: 3px 8px; border-radius: 4px; background: var(--panel); color: var(--muted); font-size: .75rem; }
 .article-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 30px; }

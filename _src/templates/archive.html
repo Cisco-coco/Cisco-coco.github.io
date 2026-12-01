@@ -4,6 +4,7 @@
   <header class="page-heading">
     <h1>文章归档</h1>
     <p>共 {{ posts|length }} 篇文章，按年份排列。</p>
+    <a class="text-link" href="/reading/">浏览阅读收藏 {{ icon('next') }}</a>
   </header>
   {% for year, items in year_groups %}
     <section class="archive-group" aria-labelledby="year-{{ year }}">

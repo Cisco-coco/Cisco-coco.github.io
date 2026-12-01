@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="用 Shell 函数将删除操作改为移动到垃圾桶，并定期清理。">
+  <title>改造rm命令+定时清理垃圾桶 · Cisco 的笔记</title>
+<link rel="canonical" href="https://cisco-coco.github.io/posts/rm-trash/">  <meta property="og:site_name" content="Cisco 的笔记">
+  <meta property="og:title" content="改造rm命令+定时清理垃圾桶 · Cisco 的笔记">
+  <meta property="og:description" content="用 Shell 函数将删除操作改为移动到垃圾桶，并定期清理。">
+  <meta property="og:type" content="article">
+<meta property="og:url" content="https://cisco-coco.github.io/posts/rm-trash/">  <meta property="og:image" content="https://cisco-coco.github.io/assets/mountain-mist.webp">
+  <link rel="alternate" type="application/rss+xml" title="Cisco 的笔记" href="/feed.xml">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <script>
+    (() => {
+      try {
+        const theme = localStorage.getItem('cisco-theme');
+        if (theme === 'dark' || theme === 'light') document.documentElement.dataset.theme = theme;
+      } catch {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script defer src="/assets/site.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳至正文</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="/" aria-label="Cisco 的笔记，首页"><span class="brand-mark" aria-hidden="true">C.</span><span class="brand-name">Cisco</span></a>
+      <nav class="main-nav" aria-label="主导航">
+        <a href="/">首页</a>
+        <a href="/poetry/">现代诗</a>
+        <a href="/essays/">随笔杂谈</a>
+        <a href="/archive/">归档</a>
+        <a href="/about/">关于</a>
+      </nav>
+      <div class="header-actions">
+        <button class="search-trigger" type="button" data-open-search aria-label="搜索文章" aria-keyshortcuts="Control+K Meta+K"><svg class="" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<circle cx="10.5" cy="10.5" r="5.8"/><path d="m15 15 4.5 4.5"/>
+</svg>
+<span>搜索</span><kbd>Ctrl K</kbd></button>
+        <button class="icon-button theme-trigger" type="button" data-toggle-theme aria-label="切换配色" title="切换配色"><svg class="moon-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<path d="M21 13.4A9 9 0 0 1 10.6 3 9 9 0 1 0 21 13.4Z"/>
+</svg>
+<svg class="sun-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/>
+</svg>
+</button>
+      </div>
+    </div>
+  </header>
+<main id="main" class="shell reading-page">
+  <a class="text-link back-link" href="/archive/"><svg class="" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<path d="M19 12H5m5-5-5 5 5 5"/>
+</svg>
+ 文章归档</a>
+  <article>
+    <header class="page-heading article-heading">
+      <div class="post-meta"><time datetime="2022-10-23">2022-10-23</time><span class="meta-dot" aria-hidden="true"></span><span class="post-category">学习笔记</span></div>
+      <h1>改造rm命令+定时清理垃圾桶</h1>
+      <p>用 Shell 函数将删除操作改为移动到垃圾桶，并定期清理。</p>
+<p class="publication-note">原发布于博客园 · <time datetime="2022-10-23T16:41:00+08:00">2022-10-23</time></p>    </header>
+    <div class="prose"><p>目录</p>
+<ul>
+<li><a href="#%E6%94%B9%E9%80%A0rm%E5%91%BD%E4%BB%A4">改造rm命令</a></li>
+<li><a href="#%E5%AE%9A%E6%97%B6%E6%B8%85%E7%90%86%E5%9E%83%E5%9C%BE%E6%A1%B6">定时清理垃圾桶</a></li>
+</ul>
+<p>本文章实现的命令均基于 Ubuntu 20.04，其它发行版可能略有差别。</p>
+<h2 id="改造rm命令">改造rm命令</h2>
+<p>reference: <a href="https://cloud.tencent.com/developer/article/1835751">Linux 删除文件实现回收站功能</a></p>
+<ol>
+<li>在/home/ubuntu下创建回收站</li>
+</ol>
+<pre><code class="language-shell">mkdir ~/.Trash
+</code></pre>
+<ol start="2">
+<li>修改./bashrc文件</li>
+</ol>
+<pre><code class="language-shell">vim ~/.bashrc
+</code></pre>
+<ol start="3">
+<li>在 .bashrc 文件后面添加下面这些</li>
+</ol>
+<pre><code class="language-shell">alias rm=trash
+alias rl='ls ~/.Trash'
+alias ur=undelfile
+undelfile()
+{
+  mv -i ~/.Trash/$@ ./
+}
+trash()
+{
+  mv $@ ~/.Trash/
+}
+cleartrash()
+{
+    ls ~/.Trash -l
+    read -p &quot;Clear trash?[y/n]&quot; confirm
+    [ $confirm == 'y' ] || [ $confirm == 'Y' ]  &amp;&amp; /usr/bin/rm -rf ~/.Trash/*
+}
+</code></pre>
+<ol start="4">
+<li>添加完毕后保存，执行 source 命令生效</li>
+</ol>
+<pre><code class="language-shell">source ~/.bashrc
+</code></pre>
+<ul>
+<li>rm 命令</li>
+</ul>
+<pre><code class="language-shell">rm hello #delete a dir
+rm hello.txt #delete a file
+</code></pre>
+<ul>
+<li>ur 命令</li>
+</ul>
+<pre><code class="language-shell">ur hello # restore a dir
+ur hello.txt # restore a file
+</code></pre>
+<ul>
+<li>rl 命令</li>
+</ul>
+<pre><code class="language-shell">rl # show files in trash
+</code></pre>
+<ul>
+<li>cleartrash 命令</li>
+</ul>
+<pre><code class="language-shell">cleartrash # clear trash, need confirm
+</code></pre>
+<p>A example of what you can do with <code>Trash</code>:</p>
+<pre><code>find / -name &quot;crontab&quot; 2&gt;~/.Trash/error //将权限不够的警告重定向到Trash
+</code></pre>
+<h2 id="定时清理垃圾桶">定时清理垃圾桶</h2>
+<p>reference: <a href="https://blog.csdn.net/eff666/article/details/52948570">Linux中脚本文件的自动执行——crontab命令</a></p>
+<ol>
+<li>命令表</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>命令</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>sudo service cron start</td>
+<td>启动服务</td>
+</tr>
+<tr>
+<td>service cron status</td>
+<td>显示服务状态</td>
+</tr>
+<tr>
+<td>sudo service cron restart</td>
+<td>重新启动服务</td>
+</tr>
+<tr>
+<td>service cron reload</td>
+<td>重新加载服务</td>
+</tr>
+<tr>
+<td>crontab -e</td>
+<td>编辑当前用户的crontab文件</td>
+</tr>
+<tr>
+<td>crontab -l</td>
+<td>显示当前用户的crontab文件</td>
+</tr>
+<tr>
+<td>crontab -r</td>
+<td>移除已经计划好的任务</td>
+</tr>
+<tr>
+<td>crontab -ir</td>
+<td>移除前询问</td>
+</tr>
+</tbody>
+</table>
+<ol start="2">
+<li>任务格式</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>m</th>
+<th>h</th>
+<th>dom</th>
+<th>mon</th>
+<th>dow</th>
+<th>command</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>*</td>
+<td>*</td>
+<td>*</td>
+<td>*</td>
+<td><code>echo &quot;if u c it, crontab is working.&quot; &gt;&gt; ~/.Trash/testcron</code></td>
+</tr>
+<tr>
+<td>0</td>
+<td>8</td>
+<td>*</td>
+<td>*</td>
+<td>1</td>
+<td><code>tar -zcf /var/backups/home.tgz /home/</code></td>
+</tr>
+<tr>
+<td>0</td>
+<td>8</td>
+<td>1</td>
+<td>*</td>
+<td>*</td>
+<td><code>~/document/shell_script/cleartrash.sh</code></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>m short for minute<br />
+h short for hour<br />
+dom short for day of month<br />
+mon short for month<br />
+dow short for day of week(Monday Tuesday and so on)</p>
+</blockquote>
+<p>第三个任务的意思就是每个月的第一天的8:00运行一次cleartrash.sh脚本。</p>
+<p>Thanks for <a href="https://vlab.ustc.edu.cn/">USTC vlab</a>.</p>
+</div>
+    <ul class="tags" aria-label="文章标签">
+<li>Shell</li><li>Linux</li>    </ul>
+  </article>
+  <nav class="article-nav" aria-label="相邻文章">
+<a href="/posts/make-basics/"><span><svg class="" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<path d="M19 12H5m5-5-5 5 5 5"/>
+</svg>
+ 较新</span>Make basics</a><a href="/posts/death-and-happiness/"><span>较早 <svg class="" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<path d="M5 12h14m-5-5 5 5-5 5"/>
+</svg>
+</span>死亡与幸福</a>  </nav>
+</main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <p>© Cisco <span class="footer-dot">·</span> 个人博客</p>
+      <div class="footer-links">
+        <a href="https://github.com/Cisco-coco">GitHub <svg class="" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<path d="M7 17 17 7M8 7h9v9"/>
+</svg>
+</a>
+        <a href="/feed.xml"><svg class="" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/>
+</svg>
+ RSS</a>
+      </div>
+    </div>
+  </footer>
+  <dialog id="search-dialog" class="search-dialog" aria-labelledby="search-title">
+    <div class="search-dialog-head">
+      <h2 id="search-title">搜索文章</h2>
+      <button class="icon-button" type="button" data-close-search aria-label="关闭搜索" title="关闭搜索"><svg class="" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<path d="m6 6 12 12M18 6 6 18"/>
+</svg>
+</button>
+    </div>
+    <form class="search-form" role="search">
+      <svg class="" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<circle cx="10.5" cy="10.5" r="5.8"/><path d="m15 15 4.5 4.5"/>
+</svg>
+
+      <label for="search-input" class="visually-hidden">输入文章关键词</label>
+      <input id="search-input" name="q" type="search" placeholder="输入标题、标签或关键词" autocomplete="off" autofocus>
+    </form>
+    <p id="search-status" class="search-status" role="status"></p>
+    <ul id="search-results" class="search-results"></ul>
+  </dialog>
+</body>
+</html>
+<!-- Generated by _src/build.py -->

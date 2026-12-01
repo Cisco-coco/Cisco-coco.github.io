@@ -2,7 +2,7 @@
 {% block main %}
 <main id="main" class="shell reading-page collection-page {{ collection_key }}-page">
   <header class="page-heading">
-    <div class="collection-mark" aria-hidden="true">{{ '诗' if collection_key == 'poems' else '文' }}</div>
+    <div class="collection-mark" aria-hidden="true">{{ {'poems': '诗', 'essays': '文', 'reading': '藏'}[collection_key] }}</div>
     <h1>{{ collection_title }}</h1>
     <p>{{ collection_description }}</p>
   </header>
@@ -20,7 +20,7 @@
   <p>这个栏目还没有文章。</p>
   {% endif %}
   {% if collection_key == 'poems' %}
-  <a class="text-link all-posts" href="https://www.cnblogs.com/coco02/p/16926544.html">查看博客园诗作目录 {{ icon('external') }}</a>
+  <a class="text-link all-posts" href="/reading/">浏览阅读收藏 {{ icon('next') }}</a>
   {% endif %}
 </main>
 {% endblock %}

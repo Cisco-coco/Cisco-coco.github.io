@@ -24,14 +24,278 @@
     "category_label": "随笔杂谈"
   },
   {
-    "title": "避免重复踩坑：VS Code 与 Conda",
-    "description": "一篇关于 VS Code Remote SSH 连接失败、Git Bash 找不到 Conda 的旧笔记。",
+    "title": "避免重复踩坑",
+    "description": "两条 VS Code 排障记录，涉及 Remote SSH 和 Git Bash 里的 Conda。",
     "url": "/posts/vscode-remote-ssh-conda/",
     "tags": [
       "VS Code",
       "Conda"
     ],
     "date": "2024-11-25",
+    "category": "notes",
+    "category_label": "学习笔记"
+  },
+  {
+    "title": "最浪漫的诗",
+    "description": "一首关于如何写诗的诗。",
+    "url": "/posts/the-most-romantic-poem/",
+    "tags": [
+      "原创诗",
+      "旧作"
+    ],
+    "date": "2024-05-21",
+    "category": "poems",
+    "category_label": "现代诗"
+  },
+  {
+    "title": "奇美拉",
+    "description": "关于梦、红线和奇美拉。",
+    "url": "/posts/chimera/",
+    "tags": [
+      "原创诗",
+      "旧作"
+    ],
+    "date": "2024-03-11",
+    "category": "poems",
+    "category_label": "现代诗"
+  },
+  {
+    "title": "一翦梅·客中新雪",
+    "description": "南宋词人方岳所作，写新雪和羁旅。",
+    "url": "/posts/read-snow-away-from-home/",
+    "tags": [
+      "宋词",
+      "方岳"
+    ],
+    "date": "2024-01-24",
+    "category": "reading",
+    "category_label": "阅读收藏"
+  },
+  {
+    "title": "窗",
+    "description": "切斯瓦夫·米沃什的诗《窗》。",
+    "url": "/posts/read-window/",
+    "tags": [
+      "诗摘",
+      "切斯瓦夫·米沃什"
+    ],
+    "date": "2024-01-16",
+    "category": "reading",
+    "category_label": "阅读收藏"
+  },
+  {
+    "title": "小狗",
+    "description": "写于 2023 年 12 月。",
+    "url": "/posts/puppy/",
+    "tags": [
+      "原创诗",
+      "旧作"
+    ],
+    "date": "2023-12-06",
+    "category": "poems",
+    "category_label": "现代诗"
+  },
+  {
+    "title": "怪物",
+    "description": "杨智诚五岁半时写的一首诗。",
+    "url": "/posts/read-monster/",
+    "tags": [
+      "诗摘",
+      "杨智诚"
+    ],
+    "date": "2023-09-21",
+    "category": "reading",
+    "category_label": "阅读收藏"
+  },
+  {
+    "title": "我记得你，当你",
+    "description": "巴勃罗·聂鲁达的《二十首情诗和一首绝望的歌》第六首。",
+    "url": "/posts/read-i-remember-you/",
+    "tags": [
+      "诗摘",
+      "巴勃罗·聂鲁达"
+    ],
+    "date": "2023-09-10",
+    "category": "reading",
+    "category_label": "阅读收藏"
+  },
+  {
+    "title": "Four in the Morning",
+    "description": "维斯瓦娃·辛波丝卡的诗〈Four in the Morning〉。",
+    "url": "/posts/read-four-in-the-morning/",
+    "tags": [
+      "诗摘",
+      "维斯瓦娃·辛波丝卡"
+    ],
+    "date": "2023-09-07",
+    "category": "reading",
+    "category_label": "阅读收藏"
+  },
+  {
+    "title": "Act of Birth",
+    "description": "Ryszard Krynicki 的诗〈Act of Birth〉。",
+    "url": "/posts/read-act-of-birth/",
+    "tags": [
+      "诗摘",
+      "Ryszard Krynicki"
+    ],
+    "date": "2023-09-06",
+    "category": "reading",
+    "category_label": "阅读收藏"
+  },
+  {
+    "title": "独自",
+    "description": "保罗·策兰的诗，德文题为〈Allein〉。",
+    "url": "/posts/read-alone/",
+    "tags": [
+      "诗摘",
+      "保罗·策兰"
+    ],
+    "date": "2023-09-06",
+    "category": "reading",
+    "category_label": "阅读收藏"
+  },
+  {
+    "title": "我在这里爱你",
+    "description": "巴勃罗·聂鲁达的《二十首情诗和一首绝望的歌》第十八首。",
+    "url": "/posts/read-i-love-you-here/",
+    "tags": [
+      "诗摘",
+      "巴勃罗·聂鲁达"
+    ],
+    "date": "2023-09-06",
+    "category": "reading",
+    "category_label": "阅读收藏"
+  },
+  {
+    "title": "楚王梦雨",
+    "description": "张枣的诗，收录于《张枣的诗》。",
+    "url": "/posts/read-chu-wang-meng-yu/",
+    "tags": [
+      "诗摘",
+      "张枣"
+    ],
+    "date": "2023-09-04",
+    "category": "reading",
+    "category_label": "阅读收藏"
+  },
+  {
+    "title": "Edge",
+    "description": "Sylvia Plath 的诗〈Edge〉。",
+    "url": "/posts/read-edge/",
+    "tags": [
+      "诗摘",
+      "Sylvia Plath"
+    ],
+    "date": "2023-09-04",
+    "category": "reading",
+    "category_label": "阅读收藏"
+  },
+  {
+    "title": "The colossus",
+    "description": "Sylvia Plath 的诗〈The Colossus〉。",
+    "url": "/posts/read-the-colossus/",
+    "tags": [
+      "诗摘",
+      "Sylvia Plath"
+    ],
+    "date": "2023-09-04",
+    "category": "reading",
+    "category_label": "阅读收藏"
+  },
+  {
+    "title": "emojimix",
+    "description": "记录一个可以把两个表情混合在一起的网站。",
+    "url": "/posts/emojimix/",
+    "tags": [
+      "Emoji",
+      "Python"
+    ],
+    "date": "2023-04-18",
+    "category": "notes",
+    "category_label": "学习笔记"
+  },
+  {
+    "title": "【SciPy】Sparse稀疏矩阵主要存储格式总结（转载）",
+    "description": "GeminiLight 的稀疏矩阵存储格式笔记。",
+    "url": "/posts/scipy-sparse-formats/",
+    "tags": [
+      "SciPy",
+      "转载索引"
+    ],
+    "date": "2023-04-03",
+    "category": "reading",
+    "category_label": "阅读收藏"
+  },
+  {
+    "title": "algorithmicx(use algpseudocode as layout)学习记录",
+    "description": "使用 algorithmicx 和 algpseudocode 排版算法。",
+    "url": "/posts/latex-algorithmicx/",
+    "tags": [
+      "LaTeX",
+      "算法"
+    ],
+    "date": "2023-03-24",
+    "category": "notes",
+    "category_label": "学习笔记"
+  },
+  {
+    "title": "Markdown语法说明及测试一览表（转载）",
+    "description": "Sky-seeker 的 Markdown 语法说明和测试样例。",
+    "url": "/posts/markdown-syntax-reference/",
+    "tags": [
+      "Markdown",
+      "转载索引"
+    ],
+    "date": "2023-03-24",
+    "category": "reading",
+    "category_label": "阅读收藏"
+  },
+  {
+    "title": "Python语法糖之解包运算符",
+    "description": "Python 可迭代对象与字典的解包用法。",
+    "url": "/posts/python-unpacking/",
+    "tags": [
+      "Python",
+      "语法"
+    ],
+    "date": "2022-12-19",
+    "category": "notes",
+    "category_label": "学习笔记"
+  },
+  {
+    "title": "algorithm2e学习记录",
+    "description": "用 algorithm2e 排版伪代码的语法和编译示例。",
+    "url": "/posts/latex-algorithm2e/",
+    "tags": [
+      "LaTeX",
+      "算法"
+    ],
+    "date": "2022-12-09",
+    "category": "notes",
+    "category_label": "学习笔记"
+  },
+  {
+    "title": "旧事",
+    "description": "由《灵魂摆渡》中的《旧事》篇改编。",
+    "url": "/posts/old-story/",
+    "tags": [
+      "原创诗",
+      "旧作"
+    ],
+    "date": "2022-12-07",
+    "category": "poems",
+    "category_label": "现代诗"
+  },
+  {
+    "title": "Python处理PDF",
+    "description": "用 Python 读取、拆分、合并和转换 PDF 的学习记录。",
+    "url": "/posts/python-pdf/",
+    "tags": [
+      "Python",
+      "PDF"
+    ],
+    "date": "2022-12-03",
     "category": "notes",
     "category_label": "学习笔记"
   },
@@ -46,6 +310,222 @@
     "date": "2022-12-02",
     "category": "projects",
     "category_label": "项目"
+  },
+  {
+    "title": "Python制作进度条",
+    "description": "用 tqdm 显示、配置和更新 Python 任务的进度。",
+    "url": "/posts/python-progress-bars/",
+    "tags": [
+      "Python",
+      "tqdm"
+    ],
+    "date": "2022-12-01",
+    "category": "notes",
+    "category_label": "学习笔记"
+  },
+  {
+    "title": "Great 404 Error Pages",
+    "description": "记下 NASA、GitHub、Spotify 等网站的 404 页面设计。",
+    "url": "/posts/great-404-error-pages/",
+    "tags": [
+      "网页设计",
+      "404"
+    ],
+    "date": "2022-11-26",
+    "category": "notes",
+    "category_label": "学习笔记"
+  },
+  {
+    "title": "序",
+    "description": "原诗集的序言和旧作目录。",
+    "url": "/posts/poetry-preface/",
+    "tags": [
+      "原创诗",
+      "诗集目录"
+    ],
+    "date": "2022-11-25",
+    "category": "poems",
+    "category_label": "现代诗"
+  },
+  {
+    "title": "Python绘图之樱花树",
+    "description": "用递归分形绘制樱花树的效果记录。",
+    "url": "/posts/python-turtle-cherry-tree/",
+    "tags": [
+      "Python",
+      "Turtle"
+    ],
+    "date": "2022-11-18",
+    "category": "notes",
+    "category_label": "学习笔记"
+  },
+  {
+    "title": "Python绘图之纪念碑谷",
+    "description": "用 Python turtle 临摹纪念碑谷风格的画面。",
+    "url": "/posts/python-turtle-monument-valley/",
+    "tags": [
+      "Python",
+      "Turtle"
+    ],
+    "date": "2022-11-18",
+    "category": "notes",
+    "category_label": "学习笔记"
+  },
+  {
+    "title": "Termius--一款跨平台的SSH client",
+    "description": "2022 年试用跨平台 SSH 客户端 Termius 的笔记。",
+    "url": "/posts/termius/",
+    "tags": [
+      "SSH",
+      "Termius"
+    ],
+    "date": "2022-11-18",
+    "category": "notes",
+    "category_label": "学习笔记"
+  },
+  {
+    "title": "Python语法糖之all和any函数",
+    "description": "用全称和存在量词理解 Python 的 all 与 any。",
+    "url": "/posts/python-all-any/",
+    "tags": [
+      "Python",
+      "语法"
+    ],
+    "date": "2022-11-15",
+    "category": "notes",
+    "category_label": "学习笔记"
+  },
+  {
+    "title": "myqr制作二维码",
+    "description": "MyQR 生成静态和动态二维码的命令及参数。",
+    "url": "/posts/myqr-qr-codes/",
+    "tags": [
+      "Python",
+      "二维码"
+    ],
+    "date": "2022-11-11",
+    "category": "notes",
+    "category_label": "学习笔记"
+  },
+  {
+    "title": "Python语法糖之赋值表达式",
+    "description": "记录 Python 海象运算符及其在循环、条件和推导式中的用法。",
+    "url": "/posts/python-assignment-expressions/",
+    "tags": [
+      "Python",
+      "语法"
+    ],
+    "date": "2022-11-11",
+    "category": "notes",
+    "category_label": "学习笔记"
+  },
+  {
+    "title": "Python语法糖之match-case",
+    "description": "Python 的 match/case 语法、列表和字典模式匹配示例。",
+    "url": "/posts/python-match-case/",
+    "tags": [
+      "Python",
+      "语法"
+    ],
+    "date": "2022-11-11",
+    "category": "notes",
+    "category_label": "学习笔记"
+  },
+  {
+    "title": "Pillow",
+    "description": "用 Pillow 读取、变换和合成图片，以及生成 GIF 的笔记。",
+    "url": "/posts/pillow/",
+    "tags": [
+      "Pillow",
+      "Python"
+    ],
+    "date": "2022-11-06",
+    "category": "notes",
+    "category_label": "学习笔记"
+  },
+  {
+    "title": "conda基础",
+    "description": "记录 Conda 环境、包管理和 Jupyter、VS Code 的设置。",
+    "url": "/posts/conda-basics/",
+    "tags": [
+      "Conda",
+      "Python"
+    ],
+    "date": "2022-11-02",
+    "category": "notes",
+    "category_label": "学习笔记"
+  },
+  {
+    "title": "Markdown emoji",
+    "description": "Markdown 中可直接使用的 Emoji 和短代码对照。",
+    "url": "/posts/markdown-emoji/",
+    "tags": [
+      "Markdown",
+      "Emoji"
+    ],
+    "date": "2022-11-02",
+    "category": "notes",
+    "category_label": "学习笔记"
+  },
+  {
+    "title": "GDB入门",
+    "description": "以 C 程序为例，记录 GDB 的断点、单步执行和变量查看。",
+    "url": "/posts/gdb-basics/",
+    "tags": [
+      "GDB",
+      "C"
+    ],
+    "date": "2022-10-31",
+    "category": "notes",
+    "category_label": "学习笔记"
+  },
+  {
+    "title": "Font Awesome",
+    "description": "Font Awesome 安装、调用和生成图标速查表的记录。",
+    "url": "/posts/font-awesome/",
+    "tags": [
+      "Font Awesome",
+      "图标"
+    ],
+    "date": "2022-10-29",
+    "category": "notes",
+    "category_label": "学习笔记"
+  },
+  {
+    "title": "Hackergame2022",
+    "description": "2022 年中国科大 Hackergame 参赛记录。",
+    "url": "/posts/hackergame-2022/",
+    "tags": [
+      "Hackergame",
+      "旧文"
+    ],
+    "date": "2022-10-26",
+    "category": "notes",
+    "category_label": "学习笔记"
+  },
+  {
+    "title": "Make basics",
+    "description": "用一个 C 程序示例梳理 Makefile 的变量、目标和依赖。",
+    "url": "/posts/make-basics/",
+    "tags": [
+      "Make",
+      "C"
+    ],
+    "date": "2022-10-23",
+    "category": "notes",
+    "category_label": "学习笔记"
+  },
+  {
+    "title": "改造rm命令+定时清理垃圾桶",
+    "description": "用 Shell 函数将删除操作改为移动到垃圾桶，并定期清理。",
+    "url": "/posts/rm-trash/",
+    "tags": [
+      "Shell",
+      "Linux"
+    ],
+    "date": "2022-10-23",
+    "category": "notes",
+    "category_label": "学习笔记"
   },
   {
     "title": "死亡与幸福",
@@ -70,6 +550,78 @@
     "date": "2022-10-22",
     "category": "notes",
     "category_label": "学习笔记"
+  },
+  {
+    "title": "弱冠",
+    "description": "一首写于弱冠之年的诗。",
+    "url": "/posts/coming-of-age/",
+    "tags": [
+      "原创诗",
+      "旧作"
+    ],
+    "date": "2022-07-12",
+    "category": "poems",
+    "category_label": "现代诗"
+  },
+  {
+    "title": "巨龙",
+    "description": "在晚秋的夕阳下，写一条巨龙。",
+    "url": "/posts/dragon/",
+    "tags": [
+      "原创诗",
+      "旧作"
+    ],
+    "date": "2022-07-12",
+    "category": "poems",
+    "category_label": "现代诗"
+  },
+  {
+    "title": "割裂",
+    "description": "写于 2022 年 4 月。",
+    "url": "/posts/fracture/",
+    "tags": [
+      "原创诗",
+      "旧作"
+    ],
+    "date": "2022-04-04",
+    "category": "poems",
+    "category_label": "现代诗"
+  },
+  {
+    "title": "黑夜",
+    "description": "一首与黑夜对话的诗。",
+    "url": "/posts/night/",
+    "tags": [
+      "原创诗",
+      "旧作"
+    ],
+    "date": "2021-06-19",
+    "category": "poems",
+    "category_label": "现代诗"
+  },
+  {
+    "title": "告诉我",
+    "description": "以一连串问题写成的诗。",
+    "url": "/posts/tell-me/",
+    "tags": [
+      "原创诗",
+      "旧作"
+    ],
+    "date": "2021-05-25",
+    "category": "poems",
+    "category_label": "现代诗"
+  },
+  {
+    "title": "挽歌",
+    "description": "写于 2021 年 5 月的一首挽歌。",
+    "url": "/posts/elegy/",
+    "tags": [
+      "原创诗",
+      "旧作"
+    ],
+    "date": "2021-05-16",
+    "category": "poems",
+    "category_label": "现代诗"
   },
   {
     "title": "选择",

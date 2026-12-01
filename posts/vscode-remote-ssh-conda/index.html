@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="一篇关于 VS Code Remote SSH 连接失败、Git Bash 找不到 Conda 的旧笔记。">
-  <title>避免重复踩坑：VS Code 与 Conda · Cisco 的笔记</title>
+  <meta name="description" content="两条 VS Code 排障记录，涉及 Remote SSH 和 Git Bash 里的 Conda。">
+  <title>避免重复踩坑 · Cisco 的笔记</title>
 <link rel="canonical" href="https://cisco-coco.github.io/posts/vscode-remote-ssh-conda/">  <meta property="og:site_name" content="Cisco 的笔记">
-  <meta property="og:title" content="避免重复踩坑：VS Code 与 Conda · Cisco 的笔记">
-  <meta property="og:description" content="一篇关于 VS Code Remote SSH 连接失败、Git Bash 找不到 Conda 的旧笔记。">
+  <meta property="og:title" content="避免重复踩坑 · Cisco 的笔记">
+  <meta property="og:description" content="两条 VS Code 排障记录，涉及 Remote SSH 和 Git Bash 里的 Conda。">
   <meta property="og:type" content="article">
 <meta property="og:url" content="https://cisco-coco.github.io/posts/vscode-remote-ssh-conda/">  <meta property="og:image" content="https://cisco-coco.github.io/assets/mountain-mist.webp">
   <link rel="alternate" type="application/rss+xml" title="Cisco 的笔记" href="/feed.xml">
@@ -58,12 +58,22 @@
   <article>
     <header class="page-heading article-heading">
       <div class="post-meta"><time datetime="2024-11-25">2024-11-25</time><span class="meta-dot" aria-hidden="true"></span><span class="post-category">学习笔记</span></div>
-      <h1>避免重复踩坑：VS Code 与 Conda</h1>
-      <p>一篇关于 VS Code Remote SSH 连接失败、Git Bash 找不到 Conda 的旧笔记。</p>
-    </header>
-    <div class="prose"><p>这篇笔记记录了两次环境配置问题。一次是 VS Code 无法通过 Remote SSH 登录服务器，另一次是在 VS Code 的 Git Bash 终端里运行 <code>conda</code> 时，提示找不到命令。</p>
-<p>当时的排查涉及清理缓存和检查扩展版本，也涉及在 Git Bash 启动时加载 Conda 的 Shell 初始化脚本。原文保留了处理过程和当时查阅的链接。</p>
-<p><a href="https://www.cnblogs.com/coco02/p/18566669">在博客园阅读原文</a></p>
+      <h1>避免重复踩坑</h1>
+      <p>两条 VS Code 排障记录，涉及 Remote SSH 和 Git Bash 里的 Conda。</p>
+<p class="publication-note">原发布于博客园 · <time datetime="2024-11-25T00:30:00+08:00">2024-11-25</time></p>    </header>
+    <div class="prose"><p>2024.11.24<br />
+vscode无法登录服务器</p>
+<p>解决方法：清空缓存+降级vscode和remote-ssh<br />
+参考：<a href="https://blog.csdn.net/pfl_327/article/details/133323344">https://blog.csdn.net/pfl_327/article/details/133323344</a><br />
+<a href="https://zhuanlan.zhihu.com/p/671718415">https://zhuanlan.zhihu.com/p/671718415</a></p>
+<p>2024.11.25<br />
+vscode中git bash无法使用conda<br />
+<code>bash: conda: command not found</code><br />
+解决方法：在anaconda3/etc/profile.d目录下打开git bash，将conda.sh路径输入到~/.bashrc中</p>
+<pre><code>echo &quot;. '${PWD}'/conda.sh&quot; &gt;&gt; ~/.bashrc
+</code></pre>
+<p>参考：<br />
+<a href="https://zhuanlan.zhihu.com/p/663991891">https://zhuanlan.zhihu.com/p/663991891</a></p>
 </div>
     <ul class="tags" aria-label="文章标签">
 <li>VS Code</li><li>Conda</li>    </ul>
@@ -72,10 +82,10 @@
 <a href="/posts/an-eye-catching-title/"><span><svg class="" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
 <path d="M19 12H5m5-5-5 5 5 5"/>
 </svg>
- 较新</span>一个引人注目的标题</a><a href="/posts/a-look-into-the-past/"><span>较早 <svg class="" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+ 较新</span>一个引人注目的标题</a><a href="/posts/the-most-romantic-poem/"><span>较早 <svg class="" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
 <path d="M5 12h14m-5-5 5 5-5 5"/>
 </svg>
-</span>A Look into the Past</a>  </nav>
+</span>最浪漫的诗</a>  </nav>
 </main>
   <footer class="site-footer">
     <div class="shell footer-inner">

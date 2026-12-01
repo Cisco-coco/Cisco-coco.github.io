@@ -28,12 +28,12 @@
         <h2 id="latest-title">最近文章</h2>
         <div class="filters" role="group" aria-label="按分类筛选文章">
           <button type="button" data-filter="all" aria-pressed="true">全部</button>
-          {% for key, label in categories.items() %}<button type="button" data-filter="{{ key }}" aria-pressed="false">{{ label }}</button>{% endfor %}
+          {% for key, label in categories.items() if key != 'reading' %}<button type="button" data-filter="{{ key }}" aria-pressed="false">{{ label }}</button>{% endfor %}
         </div>
       </div>
       <p id="filter-status" class="visually-hidden" role="status"></p>
       <div class="post-list">
-        {% for item in posts[:8] %}
+        {% for item in (posts|rejectattr('category', 'equalto', 'reading')|list)[:8] %}
         <article class="post-row" data-post-category="{{ item.category }}">
           <div class="post-meta"><time datetime="{{ item.date }}">{{ item.date }}</time><span class="meta-dot" aria-hidden="true"></span><span class="post-category">{{ categories[item.category] }}</span></div>
           <h3><a href="{{ item.url }}">{{ item.title }} {{ icon('next') }}</a></h3>

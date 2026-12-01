@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="用 Pillow 读取、变换和合成图片，以及生成 GIF 的笔记。">
+  <title>Pillow · Cisco 的笔记</title>
+<link rel="canonical" href="https://cisco-coco.github.io/posts/pillow/">  <meta property="og:site_name" content="Cisco 的笔记">
+  <meta property="og:title" content="Pillow · Cisco 的笔记">
+  <meta property="og:description" content="用 Pillow 读取、变换和合成图片，以及生成 GIF 的笔记。">
+  <meta property="og:type" content="article">
+<meta property="og:url" content="https://cisco-coco.github.io/posts/pillow/">  <meta property="og:image" content="https://cisco-coco.github.io/assets/mountain-mist.webp">
+  <link rel="alternate" type="application/rss+xml" title="Cisco 的笔记" href="/feed.xml">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <script>
+    (() => {
+      try {
+        const theme = localStorage.getItem('cisco-theme');
+        if (theme === 'dark' || theme === 'light') document.documentElement.dataset.theme = theme;
+      } catch {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script defer src="/assets/site.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳至正文</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="/" aria-label="Cisco 的笔记，首页"><span class="brand-mark" aria-hidden="true">C.</span><span class="brand-name">Cisco</span></a>
+      <nav class="main-nav" aria-label="主导航">
+        <a href="/">首页</a>
+        <a href="/poetry/">现代诗</a>
+        <a href="/essays/">随笔杂谈</a>
+        <a href="/archive/">归档</a>
+        <a href="/about/">关于</a>
+      </nav>
+      <div class="header-actions">
+        <button class="search-trigger" type="button" data-open-search aria-label="搜索文章" aria-keyshortcuts="Control+K Meta+K"><svg class="" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<circle cx="10.5" cy="10.5" r="5.8"/><path d="m15 15 4.5 4.5"/>
+</svg>
+<span>搜索</span><kbd>Ctrl K</kbd></button>
+        <button class="icon-button theme-trigger" type="button" data-toggle-theme aria-label="切换配色" title="切换配色"><svg class="moon-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<path d="M21 13.4A9 9 0 0 1 10.6 3 9 9 0 1 0 21 13.4Z"/>
+</svg>
+<svg class="sun-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/>
+</svg>
+</button>
+      </div>
+    </div>
+  </header>
+<main id="main" class="shell reading-page">
+  <a class="text-link back-link" href="/archive/"><svg class="" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<path d="M19 12H5m5-5-5 5 5 5"/>
+</svg>
+ 文章归档</a>
+  <article>
+    <header class="page-heading article-heading">
+      <div class="post-meta"><time datetime="2022-11-06">2022-11-06</time><span class="meta-dot" aria-hidden="true"></span><span class="post-category">学习笔记</span></div>
+      <h1>Pillow</h1>
+      <p>用 Pillow 读取、变换和合成图片，以及生成 GIF 的笔记。</p>
+<p class="publication-note">原发布于博客园 · <time datetime="2022-11-06T10:30:00+08:00">2022-11-06</time></p>    </header>
+    <div class="prose"><p>目录</p>
+<ul>
+<li><a href="#basics">Basics</a>
+<ul>
+<li><a href="#read-image">Read image</a></li>
+<li><a href="#show-information">show information</a></li>
+<li><a href="#convert-format">convert format</a></li>
+<li><a href="#resize">resize</a></li>
+<li><a href="#thumbnail">thumbnail</a></li>
+<li><a href="#blend">blend</a></li>
+<li><a href="#rotate">rotate</a></li>
+</ul>
+</li>
+<li><a href="#modify-image">modify image</a></li>
+<li><a href="#gif">Gif</a>
+<ul>
+<li><a href="#gif-from-images">gif from images</a></li>
+<li><a href="#operations-on-gif">operations on gif</a></li>
+</ul>
+</li>
+</ul>
+<p><br />
+本篇博客简单介绍pillow，作为学习的记录。更多信息请前往<a href="https://www.osgeo.cn/pillow/">PIL documentation</a></p>
+<p>pillow是python的一个标准图像处理库，相比于opencv，它像是一个玩具，但是已经能够满足一些基本的使用。</p>
+<p>与此相关的：opencv, PhotoShop</p>
+<h2 id="basics">Basics</h2>
+<h3 id="read-image">Read image</h3>
+<pre><code class="language-python">from PIL import Image
+im = Image.open('image/animate2.png')
+im.show()
+print(im.size)
+</code></pre>
+<h3 id="show-information">show information</h3>
+<pre><code class="language-python">print(im.info)
+print(im.mode)
+print(im.format)
+</code></pre>
+<p>RGBA是一种颜色格式，alpha通道表示不透明度。例如：logo图标通常是png图片，如果转换为jpg图片会有黑边。</p>
+<h3 id="convert-format">convert format</h3>
+<pre><code class="language-python">img_jpg = im.convert('RGB')
+img_jpg.save('image/animate2_jpg.jpg')
+im.show()
+img_jpg.show()
+</code></pre>
+<p>RGB to RGBA 同理</p>
+<h3 id="resize">resize</h3>
+<pre><code class="language-python">white = Image.open('image/inwhite1.jpg')
+white_resize = white.resize((500,500))
+white_resize.show()
+</code></pre>
+<p>关于resize这里有一些讨论<a href="https://zhuanlan.zhihu.com/p/96544998">知乎</a>, <a href="https://github.com/python-pillow/Pillow/issues/2718">GitHub</a>。总结就是PIL和opencv的像素点选择有差异，所以会导致图像有细微差别。如果你只是简单的使用不需要关心这一点，如果你在做cv就需要格外注意。</p>
+<h3 id="thumbnail">thumbnail</h3>
+<pre><code class="language-python">white.thumbnail((150,150))
+white.show()
+print(white.size)
+white.save('image/thumbnail.jpg')
+</code></pre>
+<p>使用resize可能会变形，有时候我们不希望这么做，那就可以选择<code>thumbnail</code>，它会进行等比例缩放。</p>
+<h3 id="blend">blend</h3>
+<pre><code class="language-python">white1 = Image.open('image/inwhite1.jpg')
+white2 = Image.open('image/inwhite2.jpg')
+white1 = white1.resize(white2.size)
+blended = Image.blend(white1, white2, 0.35)
+blended.show()
+</code></pre>
+<p>对于在上例中<code>blend</code>的操作可以理解为<code>blended = white1*0.65+white*0.35</code></p>
+<h3 id="rotate">rotate</h3>
+<pre><code class="language-python">nico = Image.open('image/nike.png')
+nico_out = nico.rotate(-45, translate=(0,-25), fillcolor='blue')
+nico_out.show()
+nico_out.save('image/nike_rotate.png')
+</code></pre>
+<h2 id="modify-image">modify image</h2>
+<p>这里仅给出一个例子：为图片添加水印(water mask)<br />
+选择字体（可选）</p>
+<pre><code class="language-python">from PIL import ImageFont
+
+font1 = ImageFont.truetype('C:/Windows/Fonts/Inkfree.ttf',size=100)
+font2 = ImageFont.truetype('C:/Windows/Fonts/fengxingti.ttf',size=100) #风行体
+font3 = ImageFont.truetype('C:/Windows/Fonts/shiguangshaonv.ttf',size=100) #时光少女
+font = font2
+</code></pre>
+<pre><code class="language-python">from PIL import ImageDraw
+def creating_watermark(im,text,font=font):
+    im_rgba = im.convert('RGBA')
+    im_text_canvas = Image.new(&quot;RGBA&quot;,im_rgba.size, (255,255,255,0))
+
+    draw = ImageDraw.Draw(im_text_canvas)
+    text_x_width, text_y_height = draw.textsize(text, font=font)
+
+
+    text_xy = (im_rgba.size[0] - 2 * text_x_width, im_rgba.size[1] - 2 * text_y_height)
+
+    draw.text(text_xy, text, font=font, fill=(255,0,0,128))
+    im_text = Image.alpha_composite(im_rgba, im_text_canvas)
+
+    return im_text
+</code></pre>
+<pre><code class="language-python">blended_watermark = creating_watermark(blended, 'love',font=font3)
+blended_watermark.show()
+blended_watermark.save('image/blended3.png')
+</code></pre>
+<h2 id="gif">Gif</h2>
+<p>opencv不支持处理gif格式的文件，但是pillow和imageio可以。</p>
+<h3 id="gif-from-images">gif from images</h3>
+<pre><code class="language-python">import os
+
+def jpg_to_gif(jpg_path, gif_name):
+    frames = []
+
+    for i in range(11):
+        path = os.path.join(jpg_path, 'girl{}.jpg'.format(i))
+        frame = Image.open(path)
+        frame.thumbnail((1000,1000))
+        frames.append(frame)
+
+    frames[0].save(gif_name, save_all=True, append_images=frames[1:], format='GIF', duration=1000, loop=0, disposal=2)
+
+jpg_to_gif('./image/', './video/scaled_girls.gif')
+</code></pre>
+<p>效果展示\</p>
+<blockquote>
+<p>图片来源于 <a href="https://www.vmgirls.com/">https://www.vmgirls.com/</a> ，侵删。</p>
+</blockquote>
+<p>imageio也可以处理gif</p>
+<pre><code class="language-python">import imageio
+def create_gif(image_list, gif_name, duration=0.35):
+    frames = []
+    for image_name in image_list:
+        frames.append(imageio.imread(image_name))
+    imageio.mimsave(gif_name, frames, 'GIF', duration=duration)
+    return
+
+image_list = ['image/girl{}.jpg'.format(i) for i in range(11)]
+create_gif(image_list, './video/girls_by_imageio.gif')
+</code></pre>
+<h3 id="operations-on-gif">operations on gif</h3>
+<p>reference:<a href="https://www.osgeo.cn/pillow/reference/plugins.html?highlight=gif#module-PIL.GifImagePlugin">PIL fork</a></p>
+<pre><code class="language-python">girls = Image.open(&quot;video/scaled_girls.gif&quot;)
+type(girls)
+# PIL.GifImagePlugin.GifImageFile
+</code></pre>
+<p>GifImageFile继承自ImageFile，有如下几种属性</p>
+<ul>
+<li>n_frames</li>
+<li>is_animated</li>
+<li>seek()</li>
+<li>tell()</li>
+</ul>
+<p>example:</p>
+<pre><code class="language-python">cropped_images = []
+crop_box = (250, 250, 500, 700)
+for index in range(girls.n_frames):
+    girls.seek(index)
+    cropped = girls.crop(crop_box)
+    cropped_images.append(cropped)
+
+cropped_images[0].save(
+    'video/sample_cropped.gif',
+    save_all=True,
+    append_images=cropped_images[1:],
+    duration=500,
+    loop=0,
+)
+</code></pre>
+</div>
+    <ul class="tags" aria-label="文章标签">
+<li>Pillow</li><li>Python</li>    </ul>
+  </article>
+  <nav class="article-nav" aria-label="相邻文章">
+<a href="/posts/python-match-case/"><span><svg class="" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<path d="M19 12H5m5-5-5 5 5 5"/>
+</svg>
+ 较新</span>Python语法糖之match-case</a><a href="/posts/conda-basics/"><span>较早 <svg class="" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<path d="M5 12h14m-5-5 5 5-5 5"/>
+</svg>
+</span>conda基础</a>  </nav>
+</main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <p>© Cisco <span class="footer-dot">·</span> 个人博客</p>
+      <div class="footer-links">
+        <a href="https://github.com/Cisco-coco">GitHub <svg class="" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<path d="M7 17 17 7M8 7h9v9"/>
+</svg>
+</a>
+        <a href="/feed.xml"><svg class="" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/>
+</svg>
+ RSS</a>
+      </div>
+    </div>
+  </footer>
+  <dialog id="search-dialog" class="search-dialog" aria-labelledby="search-title">
+    <div class="search-dialog-head">
+      <h2 id="search-title">搜索文章</h2>
+      <button class="icon-button" type="button" data-close-search aria-label="关闭搜索" title="关闭搜索"><svg class="" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<path d="m6 6 12 12M18 6 6 18"/>
+</svg>
+</button>
+    </div>
+    <form class="search-form" role="search">
+      <svg class="" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<circle cx="10.5" cy="10.5" r="5.8"/><path d="m15 15 4.5 4.5"/>
+</svg>
+
+      <label for="search-input" class="visually-hidden">输入文章关键词</label>
+      <input id="search-input" name="q" type="search" placeholder="输入标题、标签或关键词" autocomplete="off" autofocus>
+    </form>
+    <p id="search-status" class="search-status" role="status"></p>
+    <ul id="search-results" class="search-results"></ul>
+  </dialog>
+</body>
+</html>
+<!-- Generated by _src/build.py -->

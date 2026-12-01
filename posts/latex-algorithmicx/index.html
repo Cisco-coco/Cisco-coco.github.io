@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="使用 algorithmicx 和 algpseudocode 排版算法。">
+  <title>algorithmicx(use algpseudocode as layout)学习记录 · Cisco 的笔记</title>
+<link rel="canonical" href="https://cisco-coco.github.io/posts/latex-algorithmicx/">  <meta property="og:site_name" content="Cisco 的笔记">
+  <meta property="og:title" content="algorithmicx(use algpseudocode as layout)学习记录 · Cisco 的笔记">
+  <meta property="og:description" content="使用 algorithmicx 和 algpseudocode 排版算法。">
+  <meta property="og:type" content="article">
+<meta property="og:url" content="https://cisco-coco.github.io/posts/latex-algorithmicx/">  <meta property="og:image" content="https://cisco-coco.github.io/assets/mountain-mist.webp">
+  <link rel="alternate" type="application/rss+xml" title="Cisco 的笔记" href="/feed.xml">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <script>
+    (() => {
+      try {
+        const theme = localStorage.getItem('cisco-theme');
+        if (theme === 'dark' || theme === 'light') document.documentElement.dataset.theme = theme;
+      } catch {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script defer src="/assets/site.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳至正文</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="/" aria-label="Cisco 的笔记，首页"><span class="brand-mark" aria-hidden="true">C.</span><span class="brand-name">Cisco</span></a>
+      <nav class="main-nav" aria-label="主导航">
+        <a href="/">首页</a>
+        <a href="/poetry/">现代诗</a>
+        <a href="/essays/">随笔杂谈</a>
+        <a href="/archive/">归档</a>
+        <a href="/about/">关于</a>
+      </nav>
+      <div class="header-actions">
+        <button class="search-trigger" type="button" data-open-search aria-label="搜索文章" aria-keyshortcuts="Control+K Meta+K"><svg class="" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<circle cx="10.5" cy="10.5" r="5.8"/><path d="m15 15 4.5 4.5"/>
+</svg>
+<span>搜索</span><kbd>Ctrl K</kbd></button>
+        <button class="icon-button theme-trigger" type="button" data-toggle-theme aria-label="切换配色" title="切换配色"><svg class="moon-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<path d="M21 13.4A9 9 0 0 1 10.6 3 9 9 0 1 0 21 13.4Z"/>
+</svg>
+<svg class="sun-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/>
+</svg>
+</button>
+      </div>
+    </div>
+  </header>
+<main id="main" class="shell reading-page">
+  <a class="text-link back-link" href="/archive/"><svg class="" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<path d="M19 12H5m5-5-5 5 5 5"/>
+</svg>
+ 文章归档</a>
+  <article>
+    <header class="page-heading article-heading">
+      <div class="post-meta"><time datetime="2023-03-24">2023-03-24</time><span class="meta-dot" aria-hidden="true"></span><span class="post-category">学习笔记</span></div>
+      <h1>algorithmicx(use algpseudocode as layout)学习记录</h1>
+      <p>使用 algorithmicx 和 algpseudocode 排版算法。</p>
+<p class="publication-note">原发布于博客园 · <time datetime="2023-03-24T13:31:00+08:00">2023-03-24</time></p>    </header>
+    <div class="prose"><p>这几天写算法作业，提供的tex文件中使用<code>algorithmicx</code>书写伪代码，虽然也会用<code>algorithm2e</code>，但技多不压身，现在就来学一学。</p>
+<p>目录</p>
+<ul>
+<li><a href="#%E6%A6%82%E8%BF%B0">概述</a></li>
+<li><a href="#example">Example</a></li>
+<li><a href="#details">Details</a>
+<ul>
+<li><a href="#%E8%A1%8C%E5%8F%B7">行号</a></li>
+<li><a href="#%E8%A1%8C">行</a></li>
+<li><a href="#%E6%B3%A8%E9%87%8A">注释</a></li>
+<li><a href="#%E5%BC%95%E7%94%A8">引用</a></li>
+</ul>
+</li>
+<li><a href="#commands">Commands</a>
+<ul>
+<li><a href="#if-block">if block</a></li>
+<li><a href="#for-block">for block</a></li>
+<li><a href="#while-block">while block</a></li>
+<li><a href="#repeat-block">repeat block</a></li>
+<li><a href="#procedure-block">procedure block</a></li>
+<li><a href="#function-block">function block</a></li>
+</ul>
+</li>
+</ul>
+<h2 id="概述">概述</h2>
+<p>相比<code>algorithm2e</code>的复杂命令(<code>If</code>,<code>eIf</code>,<code>uIf</code>,...)，<code>algorithmicx</code>真是十分的简单。要使用<code>algorithmicx</code>，可以使用<code>algpseudocode</code>作为layout，它会导入<code>algorithmicx</code>。（见文末注释）</p>
+<p>关于<code>algorithm</code>, <code>algorithmic</code>, <code>algorithmicx</code>, <code>algorithm2e</code>, <code>algpseudocode</code>之间的关系，可以看看stackexchange上的回答。</p>
+<pre><code class="language-latex">\usepackage{algorithm}
+\usepackage[noend]{algpseudocode} %end or noend
+</code></pre>
+<h2 id="example">Example</h2>
+<p>view code</p>
+<pre><code class="language-latex">\begin{algorithm}[H]
+			\caption{Quick Sort algorithm}\label{alg:sampling1}
+			\begin{algorithmic}[1]
+				\Function {QSort} {$l,r$}
+				\If{$l \geq r$}
+				\State \textbf{exit}
+				\EndIf
+
+				\State pick a random element in $A[l], ..., A[r]$ as $pivot$
+				\State $i=l, j=r$
+
+				\While{$i\leq j$}
+				\While{$A[i] &lt; pivot$} $i=i+1$
+				\EndWhile
+				\While{$A[j] &gt; pivot$} $j=j-1$
+				\EndWhile
+
+				\If{$i \leq j$}
+				\State \textsc{SWAP}($A[i], A[j]$)
+				\State $i=i+1$
+				\State $j=j-1$
+				\EndIf
+				\EndWhile
+
+				\State \textsc{QSort}($l, j$)
+				\State \textsc{QSort}($i, r$)
+				\EndFunction
+			\end{algorithmic}
+		\end{algorithm}
+</code></pre>
+<p><img src="/assets/cnblogs/17250688-01.png" alt="algorithmicx(use algpseudocode as layout)学习记录配图 1" /></p>
+<h2 id="details">Details</h2>
+<h3 id="行号">行号</h3>
+<p>每个算法以<code>\begin{algorithmic}[lines]</code>命令开头。<code>lines</code>为0则不标行号；若为1则每行标记一次；若为n则每n行标记一次。</p>
+<h3 id="行">行</h3>
+<p>用<code>\State</code>开启一个新行。</p>
+<h3 id="注释">注释</h3>
+<p>用<code>\Comment</code>命令来添加注释，该命令和<code>algorithmic</code>不兼容。</p>
+<h3 id="引用">引用</h3>
+<p>我们可以用<code>\label</code>来给算法或者算法的某一行来设置标签，并在随后用<code>\ref</code>来引用它。在用<code>\ref</code>引用某一行时，只会显示行号，有时我们想精确地表示它是具体哪个算法的哪一行，可以使用<code>\algref</code>，方法如下。</p>
+<p>view code</p>
+<pre><code class="language-latex">
+\begin{algorithm}
+	\caption{Euclid’s algorithm}\label{euclid}
+	\begin{algorithmic}[1]
+		\Procedure{Euclid}{$a,b$}\Comment{The g.c.d. of a and b}
+		\State $r\gets a\bmod b$
+		\While{$r\not=0$}\Comment{We have the answer if r is 0}
+			\State $a\gets b$
+			\State $b\gets r$
+			\State $r\gets a\bmod b$
+			\EndWhile\label{euclidendwhile}
+		\State \textbf{return} $b$\Comment{The gcd is b}
+	\EndProcedure
+	\end{algorithmic}
+\end{algorithm}
+The \textbf{while} in algorithm \ref{euclid} ends in line \ref{euclidendwhile}, so \algref{euclid}{euclidendwhile} is the line we seek.
+</code></pre>
+<p><img src="/assets/cnblogs/17250688-02.png" alt="algorithmicx(use algpseudocode as layout)学习记录配图 2" /></p>
+<h2 id="commands">Commands</h2>
+<h3 id="if-block">if block</h3>
+<p><code>\If</code>, <code>\Else</code>, <code>\ElseIf</code>, <code>\EndIf</code></p>
+<h3 id="for-block">for block</h3>
+<p><code>\For</code>, <code>\ForAll</code>, <code>\EndFor</code></p>
+<h3 id="while-block">while block</h3>
+<p><code>\While</code>, <code>\EndWhile</code></p>
+<h3 id="repeat-block">repeat block</h3>
+<p><code>\Repeat</code>, <code>\Until</code></p>
+<h3 id="procedure-block">procedure block</h3>
+<p><code>\Procedure</code>, <code>\EndProcedure</code></p>
+<h3 id="function-block">function block</h3>
+<p><code>\Function</code>, <code>\EndFunction</code></p>
+<hr />
+<ol>
+<li><a href="http://mirror.ox.ac.uk/sites/ctan.org/macros/latex/contrib/algorithmicx/algorithmicx.pdf#page=5">algorithmicx documentation page5</a></li>
+</ol>
+</div>
+    <ul class="tags" aria-label="文章标签">
+<li>LaTeX</li><li>算法</li>    </ul>
+  </article>
+  <nav class="article-nav" aria-label="相邻文章">
+<a href="/posts/scipy-sparse-formats/"><span><svg class="" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<path d="M19 12H5m5-5-5 5 5 5"/>
+</svg>
+ 较新</span>【SciPy】Sparse稀疏矩阵主要存储格式总结（转载）</a><a href="/posts/markdown-syntax-reference/"><span>较早 <svg class="" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<path d="M5 12h14m-5-5 5 5-5 5"/>
+</svg>
+</span>Markdown语法说明及测试一览表（转载）</a>  </nav>
+</main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <p>© Cisco <span class="footer-dot">·</span> 个人博客</p>
+      <div class="footer-links">
+        <a href="https://github.com/Cisco-coco">GitHub <svg class="" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<path d="M7 17 17 7M8 7h9v9"/>
+</svg>
+</a>
+        <a href="/feed.xml"><svg class="" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/>
+</svg>
+ RSS</a>
+      </div>
+    </div>
+  </footer>
+  <dialog id="search-dialog" class="search-dialog" aria-labelledby="search-title">
+    <div class="search-dialog-head">
+      <h2 id="search-title">搜索文章</h2>
+      <button class="icon-button" type="button" data-close-search aria-label="关闭搜索" title="关闭搜索"><svg class="" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<path d="m6 6 12 12M18 6 6 18"/>
+</svg>
+</button>
+    </div>
+    <form class="search-form" role="search">
+      <svg class="" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<circle cx="10.5" cy="10.5" r="5.8"/><path d="m15 15 4.5 4.5"/>
+</svg>
+
+      <label for="search-input" class="visually-hidden">输入文章关键词</label>
+      <input id="search-input" name="q" type="search" placeholder="输入标题、标签或关键词" autocomplete="off" autofocus>
+    </form>
+    <p id="search-status" class="search-status" role="status"></p>
+    <ul id="search-results" class="search-results"></ul>
+  </dialog>
+</body>
+</html>
+<!-- Generated by _src/build.py -->

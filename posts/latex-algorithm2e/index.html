@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="用 algorithm2e 排版伪代码的语法和编译示例。">
+  <title>algorithm2e学习记录 · Cisco 的笔记</title>
+<link rel="canonical" href="https://cisco-coco.github.io/posts/latex-algorithm2e/">  <meta property="og:site_name" content="Cisco 的笔记">
+  <meta property="og:title" content="algorithm2e学习记录 · Cisco 的笔记">
+  <meta property="og:description" content="用 algorithm2e 排版伪代码的语法和编译示例。">
+  <meta property="og:type" content="article">
+<meta property="og:url" content="https://cisco-coco.github.io/posts/latex-algorithm2e/">  <meta property="og:image" content="https://cisco-coco.github.io/assets/mountain-mist.webp">
+  <link rel="alternate" type="application/rss+xml" title="Cisco 的笔记" href="/feed.xml">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <script>
+    (() => {
+      try {
+        const theme = localStorage.getItem('cisco-theme');
+        if (theme === 'dark' || theme === 'light') document.documentElement.dataset.theme = theme;
+      } catch {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script defer src="/assets/site.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳至正文</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="/" aria-label="Cisco 的笔记，首页"><span class="brand-mark" aria-hidden="true">C.</span><span class="brand-name">Cisco</span></a>
+      <nav class="main-nav" aria-label="主导航">
+        <a href="/">首页</a>
+        <a href="/poetry/">现代诗</a>
+        <a href="/essays/">随笔杂谈</a>
+        <a href="/archive/">归档</a>
+        <a href="/about/">关于</a>
+      </nav>
+      <div class="header-actions">
+        <button class="search-trigger" type="button" data-open-search aria-label="搜索文章" aria-keyshortcuts="Control+K Meta+K"><svg class="" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<circle cx="10.5" cy="10.5" r="5.8"/><path d="m15 15 4.5 4.5"/>
+</svg>
+<span>搜索</span><kbd>Ctrl K</kbd></button>
+        <button class="icon-button theme-trigger" type="button" data-toggle-theme aria-label="切换配色" title="切换配色"><svg class="moon-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<path d="M21 13.4A9 9 0 0 1 10.6 3 9 9 0 1 0 21 13.4Z"/>
+</svg>
+<svg class="sun-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/>
+</svg>
+</button>
+      </div>
+    </div>
+  </header>
+<main id="main" class="shell reading-page">
+  <a class="text-link back-link" href="/archive/"><svg class="" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<path d="M19 12H5m5-5-5 5 5 5"/>
+</svg>
+ 文章归档</a>
+  <article>
+    <header class="page-heading article-heading">
+      <div class="post-meta"><time datetime="2022-12-09">2022-12-09</time><span class="meta-dot" aria-hidden="true"></span><span class="post-category">学习笔记</span></div>
+      <h1>algorithm2e学习记录</h1>
+      <p>用 algorithm2e 排版伪代码的语法和编译示例。</p>
+<p class="publication-note">原发布于博客园 · <time datetime="2022-12-09T11:35:00+08:00">2022-12-09</time></p>    </header>
+    <div class="prose"><p>目录</p>
+<ul>
+<li><a href="#intro">Intro</a></li>
+<li><a href="#basic-usage">Basic usage</a>
+<ul>
+<li><a href="#use-package">use package</a></li>
+<li><a href="#assign-value">assign value</a></li>
+<li><a href="#if-else">if-else</a></li>
+<li><a href="#loop">loop</a></li>
+</ul>
+</li>
+<li><a href="#define-function">define function</a></li>
+</ul>
+<h2 id="intro">Intro</h2>
+<p>reference: <a href="https://www.ctan.org/pkg/algorithm2e">algorithm2e – Floating algorithm environment with algorithmic keywords</a><br />
+Algorithm2e 是一个用于编写算法的环境。使一个算法变成一个浮动对象（如图形、表格等）。该包提供了允许您创建不同关键字，并提供一组预定义的关键字;您可以更改关键字的排版。该软件包允许垂直线在算法中分隔指令块，并定义不同种类的算法，例如过程或功能；这些函数的名称可以在文本中重复使用，或者在其他算法中。<br />
+文档：<a href="http://mirrors.ctan.org/macros/latex/contrib/algorithm2e/doc/algorithm2e.pdf">http://mirrors.ctan.org/macros/latex/contrib/algorithm2e/doc/algorithm2e.pdf</a></p>
+<h2 id="basic-usage">Basic usage</h2>
+<h3 id="use-package">use package</h3>
+<p>linesnumbered 添加行号，ruled 排版更好看，longend 为每种语句使用不同的<code>end</code>，如<code>end if</code>, <code>end for</code>。</p>
+<pre><code class="language-latex">\usepackage[linesnumbered, ruled, longend]{algorithm2e}
+</code></pre>
+<h3 id="assign-value">assign value</h3>
+<p>伪代码中常用箭头赋值</p>
+<p>view code</p>
+<pre><code class="language-latex">\begin{algorithm}
+    \SetKwInOut{KwIn}{Input}\SetKwInOut{KwOut}{Output}
+
+    \KwIn{520}
+    \KwOut{250}
+
+    $x \leftarrow 520 $;
+    \caption{assign value}
+
+\end{algorithm}
+</code></pre>
+<p>编译效果如下<br />
+<img src="/assets/cnblogs/16968490-01.png" alt="algorithm2e学习记录配图 1" /></p>
+<h3 id="if-else">if-else</h3>
+<p>一个要注意的细节是，<code>if</code>要搭配<code>end if</code>使用。<br />
+在algorithm2e中，<code>if-else</code>有多种命令。<br />
+以下几种就能适用于日常的使用了。</p>
+<ul>
+<li><code>\eIf{condition}{then block}{else block}</code></li>
+<li><code>\uIf{condition}{then block without end}</code></li>
+<li><code>\uElseIf{elseif block without end}</code></li>
+<li><code>\ElseIf(elseif comment){elseif block}</code></li>
+<li><code>\Else(else comment){else block}</code></li>
+</ul>
+<p>view code</p>
+<pre><code class="language-latex">\begin{algorithm}%{H}
+    \SetKwInOut{KwIn}{Input}\SetKwInOut{KwOut}{Output}
+
+    \KwIn{score}
+    \KwOut{grade}
+    \BlankLine
+
+    \tcp{a simple version}
+    \eIf(\tcp*[h]{pass of fail}){$score \geq 60$}
+        {Pass}{Fail}
+
+    \BlankLine
+    \tcc{A complex version, more if-else}
+
+    \eIf(\tcp*[h]{pass of fail}){$score \geq 60$}
+        {
+            \uIf{$score \geq 85$}
+                {$grade \leftarrow A$}
+            \uElseIf {$score \geq 75$}
+                {$grade \leftarrow B$}
+            \uElseIf {$score \geq 65$}
+                {$grade \leftarrow C$}
+            \ElseIf {$score \geq 60$}
+                {$grade \leftarrow D$}
+        }{$grade \leftarrow F$}
+    \KwRet{grade}
+    \caption{if-else}
+\end{algorithm}
+</code></pre>
+<p>编译效果如下</p>
+<p><img src="/assets/cnblogs/16968490-02.png" alt="algorithm2e学习记录配图 2" /></p>
+<h3 id="loop">loop</h3>
+<p>这里给出几个常用的loop命令，所有的<code>end condition test</code>都在开头。</p>
+<ul>
+<li><code>\For{condition}{text loop}</code></li>
+<li><code>\ForEach{condition}{text loop}</code></li>
+<li><code>\ForAll{condition}{text loop}</code></li>
+<li><code>\While{condition}{text loop}</code></li>
+</ul>
+<p>view code</p>
+<pre><code class="language-latex">\begin{algorithm}%{H}
+    \SetKwData{Left}{left}\SetKwData{This}{this}\SetKwData{Up}{up}
+    \SetKwFunction{IsOdd}{IsOdd}
+    \SetKwInOut{KwIn}{Input}\SetKwInOut{KwOut}{Output}
+
+    \KwIn{$a_i$, $0 \leq i \leq n-1$}
+    \KwOut{sum of odd numbers minus that of even}
+    \BlankLine
+    $ sum \leftarrow 0 $
+
+    \For{$i \leftarrow 0$ \KwTo $n-1$}{
+        \eIf{$\IsOdd(a_i)$}{
+            $sum \leftarrow sum +  a_i $
+        }{
+            $sum \leftarrow sum - a_i$
+        }
+    }
+
+    \KwRet{sum}
+
+    \caption{for loop}
+\end{algorithm}
+</code></pre>
+<p><img src="/assets/cnblogs/16968490-03.png" alt="algorithm2e学习记录配图 3" /></p>
+<p>view code</p>
+<pre><code class="language-latex">
+\begin{algorithm}
+  \SetAlgoLined
+  \KwData{this text}
+  \KwResult{how to write algorithm with \LaTeX2e }
+
+  initialization\;
+  \While{not at end of this document}{
+    read current\;
+    \eIf{understand}{
+      go to next section\;
+      current section becomes this one\;
+      }{
+      go back to the beginning of current section\;
+      }
+    }
+  \caption{while loop}
+\end{algorithm}
+</code></pre>
+<p><img src="/assets/cnblogs/16968490-04.png" alt="algorithm2e学习记录配图 4" /></p>
+<h2 id="define-function">define function</h2>
+<p>可以用<code>\SetKwFunction{Fn}{Function}</code>来定义函数，并且用命令<code>\Fn</code>来调用<code>Function</code>。</p>
+<p>view code</p>
+<pre><code class="language-latex">
+\begin{algorithm}
+    \SetKwData{Left}{left}\SetKwData{This}{this}\SetKwData{Up}{up}
+    \SetKwFunction{quicksort}{quicksort}
+    \SetKwFunction{partition}{partition}
+    \SetKwFunction{swap}{swap}
+    \SetKwInOut{KwIn}{Input}\SetKwInOut{KwOut}{Output}
+
+    \KwIn{$arr_i$, $0 \leq i \leq n-1$ - array to be sorted}
+    \KwOut{$arr_i$, $0 \leq i \leq n-1$ - sorted array}
+    \BlankLine
+
+    \SetKwProg{fn}{Function}{:}{}
+    \fn{\quicksort{arr, low, high}}{
+        \If{low &lt; high}{
+            pivot\_idx $\leftarrow$ partition(arr, low, high)
+
+            \quicksort(arr, low, pivot\_idx-1)
+
+            \quicksort(arr, pivot\_idx+1, high)
+        }
+    }
+    \textbf{End Function}
+
+    \BlankLine
+    \fn{\partition{arr, low, high}}{
+        $pivot$ $\leftarrow$ arr[high]
+
+        $i$ $\leftarrow$ low - 1
+
+        \For{$j$ $\leftarrow$ low to high-1}{
+            \If{arr[$j$] $\leq$ $pivot$}{
+                $i$ $\leftarrow$ $i$ + 1
+
+                \swap(arr[$i$], arr[$j$])
+            }
+        }
+
+        swap(arr[$i$+1], arr[high])
+
+        \Return $i$
+    }
+    \textbf{End Function}
+    \BlankLine
+
+    \quicksort(arr, 0, n-1)
+
+    \caption{QuickSort}
+\end{algorithm}
+</code></pre>
+<p>编译效果如下</p>
+<p><img src="/assets/cnblogs/16968490-05.png" alt="algorithm2e学习记录配图 5" /></p>
+</div>
+    <ul class="tags" aria-label="文章标签">
+<li>LaTeX</li><li>算法</li>    </ul>
+  </article>
+  <nav class="article-nav" aria-label="相邻文章">
+<a href="/posts/python-unpacking/"><span><svg class="" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<path d="M19 12H5m5-5-5 5 5 5"/>
+</svg>
+ 较新</span>Python语法糖之解包运算符</a><a href="/posts/old-story/"><span>较早 <svg class="" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<path d="M5 12h14m-5-5 5 5-5 5"/>
+</svg>
+</span>旧事</a>  </nav>
+</main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <p>© Cisco <span class="footer-dot">·</span> 个人博客</p>
+      <div class="footer-links">
+        <a href="https://github.com/Cisco-coco">GitHub <svg class="" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<path d="M7 17 17 7M8 7h9v9"/>
+</svg>
+</a>
+        <a href="/feed.xml"><svg class="" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/>
+</svg>
+ RSS</a>
+      </div>
+    </div>
+  </footer>
+  <dialog id="search-dialog" class="search-dialog" aria-labelledby="search-title">
+    <div class="search-dialog-head">
+      <h2 id="search-title">搜索文章</h2>
+      <button class="icon-button" type="button" data-close-search aria-label="关闭搜索" title="关闭搜索"><svg class="" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<path d="m6 6 12 12M18 6 6 18"/>
+</svg>
+</button>
+    </div>
+    <form class="search-form" role="search">
+      <svg class="" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<circle cx="10.5" cy="10.5" r="5.8"/><path d="m15 15 4.5 4.5"/>
+</svg>
+
+      <label for="search-input" class="visually-hidden">输入文章关键词</label>
+      <input id="search-input" name="q" type="search" placeholder="输入标题、标签或关键词" autocomplete="off" autofocus>
+    </form>
+    <p id="search-status" class="search-status" role="status"></p>
+    <ul id="search-results" class="search-results"></ul>
+  </dialog>
+</body>
+</html>
+<!-- Generated by _src/build.py -->

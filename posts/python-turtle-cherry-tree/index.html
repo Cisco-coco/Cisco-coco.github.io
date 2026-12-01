@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="用递归分形绘制樱花树的效果记录。">
+  <title>Python绘图之樱花树 · Cisco 的笔记</title>
+<link rel="canonical" href="https://cisco-coco.github.io/posts/python-turtle-cherry-tree/">  <meta property="og:site_name" content="Cisco 的笔记">
+  <meta property="og:title" content="Python绘图之樱花树 · Cisco 的笔记">
+  <meta property="og:description" content="用递归分形绘制樱花树的效果记录。">
+  <meta property="og:type" content="article">
+<meta property="og:url" content="https://cisco-coco.github.io/posts/python-turtle-cherry-tree/">  <meta property="og:image" content="https://cisco-coco.github.io/assets/mountain-mist.webp">
+  <link rel="alternate" type="application/rss+xml" title="Cisco 的笔记" href="/feed.xml">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <script>
+    (() => {
+      try {
+        const theme = localStorage.getItem('cisco-theme');
+        if (theme === 'dark' || theme === 'light') document.documentElement.dataset.theme = theme;
+      } catch {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script defer src="/assets/site.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳至正文</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="/" aria-label="Cisco 的笔记，首页"><span class="brand-mark" aria-hidden="true">C.</span><span class="brand-name">Cisco</span></a>
+      <nav class="main-nav" aria-label="主导航">
+        <a href="/">首页</a>
+        <a href="/poetry/">现代诗</a>
+        <a href="/essays/">随笔杂谈</a>
+        <a href="/archive/">归档</a>
+        <a href="/about/">关于</a>
+      </nav>
+      <div class="header-actions">
+        <button class="search-trigger" type="button" data-open-search aria-label="搜索文章" aria-keyshortcuts="Control+K Meta+K"><svg class="" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<circle cx="10.5" cy="10.5" r="5.8"/><path d="m15 15 4.5 4.5"/>
+</svg>
+<span>搜索</span><kbd>Ctrl K</kbd></button>
+        <button class="icon-button theme-trigger" type="button" data-toggle-theme aria-label="切换配色" title="切换配色"><svg class="moon-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<path d="M21 13.4A9 9 0 0 1 10.6 3 9 9 0 1 0 21 13.4Z"/>
+</svg>
+<svg class="sun-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/>
+</svg>
+</button>
+      </div>
+    </div>
+  </header>
+<main id="main" class="shell reading-page">
+  <a class="text-link back-link" href="/archive/"><svg class="" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<path d="M19 12H5m5-5-5 5 5 5"/>
+</svg>
+ 文章归档</a>
+  <article>
+    <header class="page-heading article-heading">
+      <div class="post-meta"><time datetime="2022-11-18">2022-11-18</time><span class="meta-dot" aria-hidden="true"></span><span class="post-category">学习笔记</span></div>
+      <h1>Python绘图之樱花树</h1>
+      <p>用递归分形绘制樱花树的效果记录。</p>
+<p class="publication-note">原发布于博客园 · <time datetime="2022-11-18T00:12:00+08:00">2022-11-18</time></p>    </header>
+    <div class="prose"><p>利用分形绘制樱花树，代码来自网络。</p>
+<p>效果为<br />
+<img src="/assets/cnblogs/16901876-01.png" alt="Python绘图之樱花树配图 1" /></p>
+<p><a href="https://www.cnblogs.com/CoffeeSoul/p/12088660.html">可查到的早期代码版本</a></p>
+</div>
+    <ul class="tags" aria-label="文章标签">
+<li>Python</li><li>Turtle</li>    </ul>
+  </article>
+  <nav class="article-nav" aria-label="相邻文章">
+<a href="/posts/poetry-preface/"><span><svg class="" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<path d="M19 12H5m5-5-5 5 5 5"/>
+</svg>
+ 较新</span>序</a><a href="/posts/python-turtle-monument-valley/"><span>较早 <svg class="" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<path d="M5 12h14m-5-5 5 5-5 5"/>
+</svg>
+</span>Python绘图之纪念碑谷</a>  </nav>
+</main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <p>© Cisco <span class="footer-dot">·</span> 个人博客</p>
+      <div class="footer-links">
+        <a href="https://github.com/Cisco-coco">GitHub <svg class="" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<path d="M7 17 17 7M8 7h9v9"/>
+</svg>
+</a>
+        <a href="/feed.xml"><svg class="" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/>
+</svg>
+ RSS</a>
+      </div>
+    </div>
+  </footer>
+  <dialog id="search-dialog" class="search-dialog" aria-labelledby="search-title">
+    <div class="search-dialog-head">
+      <h2 id="search-title">搜索文章</h2>
+      <button class="icon-button" type="button" data-close-search aria-label="关闭搜索" title="关闭搜索"><svg class="" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<path d="m6 6 12 12M18 6 6 18"/>
+</svg>
+</button>
+    </div>
+    <form class="search-form" role="search">
+      <svg class="" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<circle cx="10.5" cy="10.5" r="5.8"/><path d="m15 15 4.5 4.5"/>
+</svg>
+
+      <label for="search-input" class="visually-hidden">输入文章关键词</label>
+      <input id="search-input" name="q" type="search" placeholder="输入标题、标签或关键词" autocomplete="off" autofocus>
+    </form>
+    <p id="search-status" class="search-status" role="status"></p>
+    <ul id="search-results" class="search-results"></ul>
+  </dialog>
+</body>
+</html>
+<!-- Generated by _src/build.py -->

@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="用 Python turtle 临摹纪念碑谷风格的画面。">
+  <title>Python绘图之纪念碑谷 · Cisco 的笔记</title>
+<link rel="canonical" href="https://cisco-coco.github.io/posts/python-turtle-monument-valley/">  <meta property="og:site_name" content="Cisco 的笔记">
+  <meta property="og:title" content="Python绘图之纪念碑谷 · Cisco 的笔记">
+  <meta property="og:description" content="用 Python turtle 临摹纪念碑谷风格的画面。">
+  <meta property="og:type" content="article">
+<meta property="og:url" content="https://cisco-coco.github.io/posts/python-turtle-monument-valley/">  <meta property="og:image" content="https://cisco-coco.github.io/assets/mountain-mist.webp">
+  <link rel="alternate" type="application/rss+xml" title="Cisco 的笔记" href="/feed.xml">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <script>
+    (() => {
+      try {
+        const theme = localStorage.getItem('cisco-theme');
+        if (theme === 'dark' || theme === 'light') document.documentElement.dataset.theme = theme;
+      } catch {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script defer src="/assets/site.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳至正文</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="/" aria-label="Cisco 的笔记，首页"><span class="brand-mark" aria-hidden="true">C.</span><span class="brand-name">Cisco</span></a>
+      <nav class="main-nav" aria-label="主导航">
+        <a href="/">首页</a>
+        <a href="/poetry/">现代诗</a>
+        <a href="/essays/">随笔杂谈</a>
+        <a href="/archive/">归档</a>
+        <a href="/about/">关于</a>
+      </nav>
+      <div class="header-actions">
+        <button class="search-trigger" type="button" data-open-search aria-label="搜索文章" aria-keyshortcuts="Control+K Meta+K"><svg class="" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<circle cx="10.5" cy="10.5" r="5.8"/><path d="m15 15 4.5 4.5"/>
+</svg>
+<span>搜索</span><kbd>Ctrl K</kbd></button>
+        <button class="icon-button theme-trigger" type="button" data-toggle-theme aria-label="切换配色" title="切换配色"><svg class="moon-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<path d="M21 13.4A9 9 0 0 1 10.6 3 9 9 0 1 0 21 13.4Z"/>
+</svg>
+<svg class="sun-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/>
+</svg>
+</button>
+      </div>
+    </div>
+  </header>
+<main id="main" class="shell reading-page">
+  <a class="text-link back-link" href="/archive/"><svg class="" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<path d="M19 12H5m5-5-5 5 5 5"/>
+</svg>
+ 文章归档</a>
+  <article>
+    <header class="page-heading article-heading">
+      <div class="post-meta"><time datetime="2022-11-18">2022-11-18</time><span class="meta-dot" aria-hidden="true"></span><span class="post-category">学习笔记</span></div>
+      <h1>Python绘图之纪念碑谷</h1>
+      <p>用 Python turtle 临摹纪念碑谷风格的画面。</p>
+<p class="publication-note">原发布于博客园 · <time datetime="2022-11-18T00:09:00+08:00">2022-11-18</time></p>    </header>
+    <div class="prose"><p>初学python时，在<a href="https://python123.io/index/turtles/upvotes">海龟绘图</a>看到一幅<a href="https://python123.io/index/turtles/5c8370ea271d0102620313c9">纪念碑谷</a>的作品，顿时来了兴趣，于是自己画了画，模仿出了类似的效果。</p>
+<p><a href="https://docs.python.org/zh-cn/3/library/turtle.html">turtle官方文档</a></p>
+<pre><code class="language-python">import turtle as t
+
+def drawlight(x,y):
+    t.penup()
+    t.goto(x, y)
+    t.pendown()
+    t.fillcolor(255,255,255)
+    t.begin_fill()
+    t.seth(30)
+    t.fd(10)
+    t.seth(-80)
+    t.fd(5)
+    t.seth(-150)
+    t.fd(10)
+    t.seth(80)
+    t.fd(5)
+    t.end_fill()
+
+t.setup(500, 500)
+t.getscreen().colormode(255)
+t.pencolor(&quot;blue&quot;)
+t.speed(10)
+t.penup()
+t.goto(-250, 250)
+t.pendown()
+#背景填充
+t.begin_fill()
+t.fillcolor((25,25,112))
+for i in range(4):
+    t.fd(500)
+    t.right(90)
+t.end_fill()
+#框架搭构
+#第一部分
+t.penup()
+t.goto(-100, -100)
+t.pendown()
+t.left(90)
+t.pencolor(105,54,161)
+t.fillcolor(186,85,211)
+t.begin_fill()
+t.fd(210)
+t.right(110)
+t.fd(160)
+t.right(120)
+t.fd(18)
+t.right(60)
+t.fd(130)
+t.left(110)
+t.fd(190)
+(x1,y1) = (t.xcor(), t.ycor())
+t.goto(-100,-100)
+t.end_fill()
+#time.sleep(5)
+#第二部分
+t.seth(90)
+t.fd(210)
+t.fillcolor(138,43,226)
+t.begin_fill()
+t.right(45)
+t.fd(20)
+t.right(65)
+t.fd(180)
+t.right(120)
+(x2,y2) = (t.xcor(), t.ycor())
+t.fd(190)
+t.seth(90)
+(x3,y3) = (t.xcor(), t.ycor())
+t.fd(20)
+t.right(50)
+t.fd(146)
+t.end_fill()
+#第三部分
+t.penup()
+t.goto(x1, y1)
+t.pendown()
+t.fillcolor(139,0,139)
+t.begin_fill()
+t.seth(90)
+t.fd(190)
+t.right(110)
+t.fd(25)
+#time.sleep(2)
+t.goto(x3, y3)
+t.goto(x2, y2)
+t.seth(-90)
+t.fd(25)
+t.goto(x1,y1)
+t.end_fill()
+#灯
+drawlight(-80,60)
+drawlight(-80,40)
+drawlight(-80,20)
+drawlight(-80,0)
+drawlight(-80,-20)
+#人物
+t.pensize(2)
+t.seth(60)
+t.penup()
+t.fd(150)
+t.pendown()
+t.color(&quot;white&quot;)
+t.begin_fill()
+t.fd(30)
+t.seth(-60)
+t.fd(20)
+t.circle(-13,210)
+t.end_fill()
+
+#腿
+t.penup()
+t.seth(0)
+t.fd(8)
+t.seth(-90)
+t.fd(11)
+t.pendown()
+t.pensize(2)
+t.fd(20)
+t.seth(-45)
+t.pensize(4)
+t.fd(8)
+
+t.penup()
+t.seth(90)
+t.fd(23)
+t.seth(0)
+t.fd(5)
+t.seth(-90)
+t.pendown()
+t.pensize(2)
+t.fd(12)
+t.seth(-45)
+t.pensize(4)
+t.fd(5)
+
+#调制位置
+t.penup()
+t.seth(90)
+t.fd(75)
+t.seth(180)
+t.fd(8)
+t.pendown()
+
+#头
+t.begin_fill()
+t.pensize(2)
+t.circle(15)
+t.end_fill()
+
+#调制位置
+t.penup()
+t.seth(-90)
+t.fd(25)
+t.pendown()
+
+#帽子
+t.begin_fill()
+t.speed(1)
+t.seth(150)
+t.fd(40)
+t.right(150)
+t.fd(35)
+t.end_fill()
+
+#眼睛
+t.penup()
+t.fd(-3)
+t.seth(-90)
+t.fd(4)
+t.pensize(3)
+t.pendown()
+t.pencolor(&quot;black&quot;)
+t.seth(30)
+t.circle(-6,-180)
+#作品名
+t.penup()
+t.goto(100,200)
+t.pendown()
+t.pencolor(&quot;white&quot;)
+t.write(&quot;纪念碑谷2&quot;,font=(&quot;方正舒体&quot;,&quot;20&quot;))
+t.hideturtle()
+#署名
+t.penup()
+t.goto(150,-200)
+t.pendown()
+t.pencolor(&quot;black&quot;)
+t.write(&quot;name&quot;,font=(&quot;微软雅黑&quot;,&quot;15&quot;))
+t.done()
+</code></pre>
+<p>最终的效果为<br />
+<img src="/assets/cnblogs/16901875-01.png" alt="Python绘图之纪念碑谷配图 1" /></p>
+</div>
+    <ul class="tags" aria-label="文章标签">
+<li>Python</li><li>Turtle</li>    </ul>
+  </article>
+  <nav class="article-nav" aria-label="相邻文章">
+<a href="/posts/python-turtle-cherry-tree/"><span><svg class="" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<path d="M19 12H5m5-5-5 5 5 5"/>
+</svg>
+ 较新</span>Python绘图之樱花树</a><a href="/posts/termius/"><span>较早 <svg class="" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<path d="M5 12h14m-5-5 5 5-5 5"/>
+</svg>
+</span>Termius--一款跨平台的SSH client</a>  </nav>
+</main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <p>© Cisco <span class="footer-dot">·</span> 个人博客</p>
+      <div class="footer-links">
+        <a href="https://github.com/Cisco-coco">GitHub <svg class="" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<path d="M7 17 17 7M8 7h9v9"/>
+</svg>
+</a>
+        <a href="/feed.xml"><svg class="" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/>
+</svg>
+ RSS</a>
+      </div>
+    </div>
+  </footer>
+  <dialog id="search-dialog" class="search-dialog" aria-labelledby="search-title">
+    <div class="search-dialog-head">
+      <h2 id="search-title">搜索文章</h2>
+      <button class="icon-button" type="button" data-close-search aria-label="关闭搜索" title="关闭搜索"><svg class="" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<path d="m6 6 12 12M18 6 6 18"/>
+</svg>
+</button>
+    </div>
+    <form class="search-form" role="search">
+      <svg class="" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<circle cx="10.5" cy="10.5" r="5.8"/><path d="m15 15 4.5 4.5"/>
+</svg>
+
+      <label for="search-input" class="visually-hidden">输入文章关键词</label>
+      <input id="search-input" name="q" type="search" placeholder="输入标题、标签或关键词" autocomplete="off" autofocus>
+    </form>
+    <p id="search-status" class="search-status" role="status"></p>
+    <ul id="search-results" class="search-results"></ul>
+  </dialog>
+</body>
+</html>
+<!-- Generated by _src/build.py -->

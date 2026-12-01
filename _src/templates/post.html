@@ -5,6 +5,8 @@
   <a class="text-link back-link" href="/poetry/">{{ icon('back') }} 现代诗</a>
   {% elif post.category == 'essays' %}
   <a class="text-link back-link" href="/essays/">{{ icon('back') }} 随笔杂谈</a>
+  {% elif post.category == 'reading' %}
+  <a class="text-link back-link" href="/reading/">{{ icon('back') }} 阅读收藏</a>
   {% else %}
   <a class="text-link back-link" href="/archive/">{{ icon('back') }} 文章归档</a>
   {% endif %}
@@ -13,6 +15,7 @@
       <div class="post-meta"><time datetime="{{ post.date }}">{{ post.date }}</time><span class="meta-dot" aria-hidden="true"></span><span class="post-category">{{ categories[post.category] }}</span></div>
       <h1>{{ post.title }}</h1>
       <p>{{ post.description }}</p>
+      {% if post.published %}<p class="publication-note">原发布于博客园 · <time datetime="{{ post.published.isoformat() }}">{{ post.published.date().isoformat() }}</time></p>{% endif %}
     </header>
     <div class="prose{% if post.category == 'poems' %} verse{% endif %}">{{ post.body }}</div>
     {% if post.tags %}

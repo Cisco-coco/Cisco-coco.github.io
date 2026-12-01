@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="用 tqdm 显示、配置和更新 Python 任务的进度。">
+  <title>Python制作进度条 · Cisco 的笔记</title>
+<link rel="canonical" href="https://cisco-coco.github.io/posts/python-progress-bars/">  <meta property="og:site_name" content="Cisco 的笔记">
+  <meta property="og:title" content="Python制作进度条 · Cisco 的笔记">
+  <meta property="og:description" content="用 tqdm 显示、配置和更新 Python 任务的进度。">
+  <meta property="og:type" content="article">
+<meta property="og:url" content="https://cisco-coco.github.io/posts/python-progress-bars/">  <meta property="og:image" content="https://cisco-coco.github.io/assets/mountain-mist.webp">
+  <link rel="alternate" type="application/rss+xml" title="Cisco 的笔记" href="/feed.xml">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <script>
+    (() => {
+      try {
+        const theme = localStorage.getItem('cisco-theme');
+        if (theme === 'dark' || theme === 'light') document.documentElement.dataset.theme = theme;
+      } catch {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script defer src="/assets/site.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳至正文</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="/" aria-label="Cisco 的笔记，首页"><span class="brand-mark" aria-hidden="true">C.</span><span class="brand-name">Cisco</span></a>
+      <nav class="main-nav" aria-label="主导航">
+        <a href="/">首页</a>
+        <a href="/poetry/">现代诗</a>
+        <a href="/essays/">随笔杂谈</a>
+        <a href="/archive/">归档</a>
+        <a href="/about/">关于</a>
+      </nav>
+      <div class="header-actions">
+        <button class="search-trigger" type="button" data-open-search aria-label="搜索文章" aria-keyshortcuts="Control+K Meta+K"><svg class="" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<circle cx="10.5" cy="10.5" r="5.8"/><path d="m15 15 4.5 4.5"/>
+</svg>
+<span>搜索</span><kbd>Ctrl K</kbd></button>
+        <button class="icon-button theme-trigger" type="button" data-toggle-theme aria-label="切换配色" title="切换配色"><svg class="moon-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<path d="M21 13.4A9 9 0 0 1 10.6 3 9 9 0 1 0 21 13.4Z"/>
+</svg>
+<svg class="sun-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/>
+</svg>
+</button>
+      </div>
+    </div>
+  </header>
+<main id="main" class="shell reading-page">
+  <a class="text-link back-link" href="/archive/"><svg class="" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<path d="M19 12H5m5-5-5 5 5 5"/>
+</svg>
+ 文章归档</a>
+  <article>
+    <header class="page-heading article-heading">
+      <div class="post-meta"><time datetime="2022-12-01">2022-12-01</time><span class="meta-dot" aria-hidden="true"></span><span class="post-category">学习笔记</span></div>
+      <h1>Python制作进度条</h1>
+      <p>用 tqdm 显示、配置和更新 Python 任务的进度。</p>
+<p class="publication-note">原发布于博客园 · <time datetime="2022-12-01T10:32:00+08:00">2022-12-01</time></p>    </header>
+    <div class="prose"><p>目录</p>
+<ul>
+<li><a href="#tqdm%E8%BF%9B%E5%BA%A6%E6%9D%A1">tqdm进度条</a>
+<ul>
+<li><a href="#%E4%BB%80%E4%B9%88%E6%97%B6%E5%80%99%E9%9C%80%E8%A6%81%E8%BF%9B%E5%BA%A6%E6%9D%A1">什么时候需要进度条？</a></li>
+<li><a href="#tqdm%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5">tqdm基本概念</a></li>
+<li><a href="#%E5%9F%BA%E7%A1%80%E7%94%A8%E6%B3%95">基础用法</a></li>
+<li><a href="#%E8%AE%BE%E7%BD%AE%E8%BF%9B%E5%BA%A6%E6%9D%A1%E4%BF%A1%E6%81%AF">设置进度条信息</a></li>
+<li><a href="#%E8%87%AA%E5%AE%9A%E4%B9%89%E6%8E%A7%E5%88%B6">自定义控制</a></li>
+<li><a href="#%E5%9B%BE%E5%BD%A2%E5%8C%96%E8%BF%9B%E5%BA%A6%E6%9D%A1">图形化进度条</a></li>
+</ul>
+</li>
+</ul>
+<p><br />
+本博客主要参考为北京大学<a href="https://faculty.pku.edu.cn/chenbin">陈斌</a>老师的<a href="https://github.com/chbpku/pylearn">下一站Python</a></p>
+<h2 id="tqdm进度条">tqdm进度条</h2>
+<h3 id="什么时候需要进度条">什么时候需要进度条？</h3>
+<ul>
+<li>长时间的循环，让等待变得更加友好；</li>
+<li>统计运行时间和每次迭代平均时间；</li>
+<li>给人印象深刻的动态输出画面。</li>
+</ul>
+<h3 id="tqdm基本概念">tqdm基本概念</h3>
+<ul>
+<li>包裹并替代原有的可迭代对象，自动显示进度条；</li>
+<li>可以设定自定义信息；</li>
+<li>也可以自行控制进度条进展。</li>
+</ul>
+<h3 id="基础用法">基础用法</h3>
+<pre><code class="language-python"># 准备测试数据
+from time import sleep
+from faker import Faker
+f = Faker(&quot;en-us&quot;)
+alist = [f.name() for _ in range(50)]
+
+# 导入tqdm模块
+from tqdm import tqdm, trange
+</code></pre>
+<p>用tqdm包裹range即可</p>
+<pre><code class="language-python">p = 1
+for i in tqdm(range(50)):
+    p *= (i + 1)
+    sleep(0.05)
+print(f&quot;{p=:,}&quot;)
+</code></pre>
+<p>或者可以用<code>trange()</code>达到相同的效果</p>
+<pre><code class="language-python">p = 1
+for i in trange(50):
+    p *= (i + 1)
+    sleep(0.05)
+print(f&quot;{p=:,}&quot;)
+</code></pre>
+<p><img src="/assets/cnblogs/16940665-02.png" alt="Python制作进度条配图 2" /><br />
+对于其它可迭代对象，直接用tqdm包裹起来</p>
+<pre><code class="language-python">s = &quot;&quot;
+for name in tqdm(alist):
+    s += f&quot;{name=} &quot;  # 假装处理一下
+    sleep(0.05)
+print(s)
+</code></pre>
+<p><img src="/assets/cnblogs/16940665-03.png" alt="Python制作进度条配图 3" /></p>
+<h3 id="设置进度条信息">设置进度条信息</h3>
+<pre><code class="language-python"># 处理中的信息
+proc_bar = tqdm(range(50))
+p = 1
+for i in proc_bar:
+    proc_bar.set_description(f&quot;正在计算{i=:02d}&quot;)  # 设定前导信息
+    p *= (i + 1)
+    sleep(0.05)
+print(f&quot;{p=:,}&quot;)
+</code></pre>
+<p><img src="/assets/cnblogs/16940665-04.png" alt="Python制作进度条配图 4" /><br />
+或者把信息放在进度条后面</p>
+<pre><code class="language-python"># 显示信息
+proc_bar = tqdm(alist)
+s = &quot;&quot;
+for name in proc_bar:
+    proc_bar.set_postfix({&quot;正在处理&quot;:f&quot;{name}&quot;})  # 加在后面
+    s += f&quot;{name=} &quot;  # 假装处理一下
+    sleep(0.05)
+print(s)
+</code></pre>
+<p><img src="/assets/cnblogs/16940665-05.png" alt="Python制作进度条配图 5" /></p>
+<h3 id="自定义控制">自定义控制</h3>
+<p>有时候我们不是直接用for循环迭代一个对象，例如使用opencv从视频中抽帧做处理。</p>
+<pre><code class="language-python"># 自定义进度条
+proc_bar = tqdm(total=100)  # 进度条对象
+p = 1
+n = 40
+for i in range(n):
+    #proc_bar.set_description(f&quot;正在计算{i=:02d}&quot;)
+    proc_bar.update(100/n)  # 更新进度条显示
+    p *= (i + 1)
+    sleep(0.05)
+proc_bar.close()  # 关闭进度条，释放资源
+print(f&quot;{p=:,}&quot;)
+</code></pre>
+<p><img src="/assets/cnblogs/16940665-06.png" alt="Python制作进度条配图 6" /></p>
+<p>例子：</p>
+<pre><code class="language-python">cap = cv2.VideoCapture(path)
+total_frames = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
+with tqdm(total=total_frames) as pbar:
+	pbar.set_description(&quot;Extracting all frames&quot;)
+	while cap.isOpened():
+		ret, frame = cap.read()
+		pass # process(frame)
+		cv2.imshow(frame, &quot;frame&quot;)
+		pbar.update(1)
+		if cv2.waitKey(1)&amp;0xFF == ord('q'):
+                break
+</code></pre>
+<h3 id="图形化进度条">图形化进度条</h3>
+<pre><code class="language-python">from tqdm.tk import tqdm
+# from tqdm.gui import tqdm
+# from tqdm.rich import tqdm
+s = &quot;&quot;
+for name in tqdm(alist):
+    s += f&quot;{name=} &quot;  # 假装处理一下
+    sleep(0.05)
+print(s)
+</code></pre>
+<p><code>tqdm.gui.tqdm</code>会调用matplotlib，会消耗一定资源：<br />
+<img src="/assets/cnblogs/16940665-07.png" alt="Python制作进度条配图 7" /></p>
+<p><code>tqdm.tk.tqdm</code>的</p>
+<p>本文的部分代码摘自陈斌的 <a href="https://github.com/chbpku/pylearn">pylearn</a>，包括旧笔记中的改动。上述代码采用 <a href="/assets/cnblogs/pylearn-gpl-3.0.txt">GNU GPL 3.0</a> 授权。</p>
+</div>
+    <ul class="tags" aria-label="文章标签">
+<li>Python</li><li>tqdm</li>    </ul>
+  </article>
+  <nav class="article-nav" aria-label="相邻文章">
+<a href="/posts/a-look-into-the-past/"><span><svg class="" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<path d="M19 12H5m5-5-5 5 5 5"/>
+</svg>
+ 较新</span>A Look into the Past</a><a href="/posts/great-404-error-pages/"><span>较早 <svg class="" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<path d="M5 12h14m-5-5 5 5-5 5"/>
+</svg>
+</span>Great 404 Error Pages</a>  </nav>
+</main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <p>© Cisco <span class="footer-dot">·</span> 个人博客</p>
+      <div class="footer-links">
+        <a href="https://github.com/Cisco-coco">GitHub <svg class="" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<path d="M7 17 17 7M8 7h9v9"/>
+</svg>
+</a>
+        <a href="/feed.xml"><svg class="" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/>
+</svg>
+ RSS</a>
+      </div>
+    </div>
+  </footer>
+  <dialog id="search-dialog" class="search-dialog" aria-labelledby="search-title">
+    <div class="search-dialog-head">
+      <h2 id="search-title">搜索文章</h2>
+      <button class="icon-button" type="button" data-close-search aria-label="关闭搜索" title="关闭搜索"><svg class="" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<path d="m6 6 12 12M18 6 6 18"/>
+</svg>
+</button>
+    </div>
+    <form class="search-form" role="search">
+      <svg class="" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<circle cx="10.5" cy="10.5" r="5.8"/><path d="m15 15 4.5 4.5"/>
+</svg>
+
+      <label for="search-input" class="visually-hidden">输入文章关键词</label>
+      <input id="search-input" name="q" type="search" placeholder="输入标题、标签或关键词" autocomplete="off" autofocus>
+    </form>
+    <p id="search-status" class="search-status" role="status"></p>
+    <ul id="search-results" class="search-results"></ul>
+  </dialog>
+</body>
+</html>
+<!-- Generated by _src/build.py -->

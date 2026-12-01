@@ -1,13 +1,27 @@
 +++
-title = "避免重复踩坑：VS Code 与 Conda"
+title = "避免重复踩坑"
 date = 2024-11-25
-description = "一篇关于 VS Code Remote SSH 连接失败、Git Bash 找不到 Conda 的旧笔记。"
+published = 2024-11-25T00:30:00+08:00
+description = "两条 VS Code 排障记录，涉及 Remote SSH 和 Git Bash 里的 Conda。"
 category = "notes"
 tags = ["VS Code", "Conda"]
 +++
 
-这篇笔记记录了两次环境配置问题。一次是 VS Code 无法通过 Remote SSH 登录服务器，另一次是在 VS Code 的 Git Bash 终端里运行 `conda` 时，提示找不到命令。
+2024.11.24\
+vscode无法登录服务器
 
-当时的排查涉及清理缓存和检查扩展版本，也涉及在 Git Bash 启动时加载 Conda 的 Shell 初始化脚本。原文保留了处理过程和当时查阅的链接。
+解决方法：清空缓存+降级vscode和remote-ssh\
+参考：<https://blog.csdn.net/pfl_327/article/details/133323344>\
+<https://zhuanlan.zhihu.com/p/671718415>
 
-[在博客园阅读原文](https://www.cnblogs.com/coco02/p/18566669)
+2024.11.25\
+vscode中git bash无法使用conda\
+`bash: conda: command not found`\
+解决方法：在anaconda3/etc/profile.d目录下打开git bash，将conda.sh路径输入到~/.bashrc中
+
+```
+echo ". '${PWD}'/conda.sh" >> ~/.bashrc
+```
+
+参考：\
+<https://zhuanlan.zhihu.com/p/663991891>
