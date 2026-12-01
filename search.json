@@ -38,6 +38,30 @@
     "category_label": "随笔杂谈"
   },
   {
+    "title": "刀塔杂谈（一）如何识别潜力股",
+    "description": "从游廊路人局的队友选择，聊判断潜力时该看什么。",
+    "url": "/posts/dota-talk-01-potential/",
+    "tags": [
+      "刀塔杂谈",
+      "Dota 2"
+    ],
+    "date": "2026-12-01",
+    "category": "essays",
+    "category_label": "随笔杂谈"
+  },
+  {
+    "title": "刀塔杂谈（二）为什么短择更加有效",
+    "description": "从天地迷宫3的钓鱼小游戏谈短择、出手机会与沉没成本。",
+    "url": "/posts/dota-talk-02-short-picks/",
+    "tags": [
+      "刀塔杂谈",
+      "Dota 2"
+    ],
+    "date": "2026-12-01",
+    "category": "essays",
+    "category_label": "随笔杂谈"
+  },
+  {
     "title": "巨龙",
     "description": "一则关于屠龙、守护与告别的故事。",
     "url": "/posts/dragon-story/",
