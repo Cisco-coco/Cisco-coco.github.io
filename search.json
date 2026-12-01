@@ -11,6 +11,61 @@
     "category_label": "随笔杂谈"
   },
   {
+    "title": "饮冰以后",
+    "description": "发间雪白的栀子花",
+    "url": "/posts/after-drinking-ice/",
+    "tags": [
+      "蜗牛集"
+    ],
+    "date": "2026-07-12",
+    "category": "poems",
+    "category_label": "现代诗"
+  },
+  {
+    "title": "当天的星光",
+    "description": "如果你非要问我",
+    "url": "/posts/starlight-that-day/",
+    "tags": [
+      "蜗牛集"
+    ],
+    "date": "2026-07-04",
+    "category": "poems",
+    "category_label": "现代诗"
+  },
+  {
+    "title": "当你抬起头",
+    "description": "我曾遇见一位路人",
+    "url": "/posts/when-you-look-up/",
+    "tags": [
+      "蜗牛集"
+    ],
+    "date": "2026-06-24",
+    "category": "poems",
+    "category_label": "现代诗"
+  },
+  {
+    "title": "折线",
+    "description": "ta 说",
+    "url": "/posts/broken-line/",
+    "tags": [
+      "蜗牛集"
+    ],
+    "date": "2026-06-11",
+    "category": "poems",
+    "category_label": "现代诗"
+  },
+  {
+    "title": "我的心",
+    "description": "我的心就像是没锁门的房间",
+    "url": "/posts/my-heart/",
+    "tags": [
+      "蜗牛集"
+    ],
+    "date": "2026-06-02",
+    "category": "poems",
+    "category_label": "现代诗"
+  },
+  {
     "title": "一个引人注目的标题",
     "description": "一篇从理论与实践谈到《老无所依》、道德判断和人的欲望的随笔。",
     "url": "/posts/an-eye-catching-title/",
@@ -37,11 +92,10 @@
   },
   {
     "title": "最浪漫的诗",
-    "description": "一首关于如何写诗的诗。",
+    "description": "她说",
     "url": "/posts/the-most-romantic-poem/",
     "tags": [
-      "原创诗",
-      "旧作"
+      "蜗牛集"
     ],
     "date": "2024-05-21",
     "category": "poems",
@@ -49,11 +103,10 @@
   },
   {
     "title": "奇美拉",
-    "description": "关于梦、红线和奇美拉。",
+    "description": "不得不折服",
     "url": "/posts/chimera/",
     "tags": [
-      "原创诗",
-      "旧作"
+      "蜗牛集"
     ],
     "date": "2024-03-11",
     "category": "poems",
@@ -85,11 +138,10 @@
   },
   {
     "title": "小狗",
-    "description": "写于 2023 年 12 月。",
+    "description": "脑袋里钻进来小狗",
     "url": "/posts/puppy/",
     "tags": [
-      "原创诗",
-      "旧作"
+      "蜗牛集"
     ],
     "date": "2023-12-06",
     "category": "poems",
@@ -252,18 +304,6 @@
     "category_label": "阅读收藏"
   },
   {
-    "title": "Python语法糖之解包运算符",
-    "description": "Python 可迭代对象与字典的解包用法。",
-    "url": "/posts/python-unpacking/",
-    "tags": [
-      "Python",
-      "语法"
-    ],
-    "date": "2022-12-19",
-    "category": "notes",
-    "category_label": "学习笔记"
-  },
-  {
     "title": "algorithm2e学习记录",
     "description": "用 algorithm2e 排版伪代码的语法和编译示例。",
     "url": "/posts/latex-algorithm2e/",
@@ -277,11 +317,10 @@
   },
   {
     "title": "旧事",
-    "description": "由《灵魂摆渡》中的《旧事》篇改编。",
+    "description": "走过前尘旧事",
     "url": "/posts/old-story/",
     "tags": [
-      "原创诗",
-      "旧作"
+      "蜗牛集"
     ],
     "date": "2022-12-07",
     "category": "poems",
@@ -336,30 +375,6 @@
     "category_label": "学习笔记"
   },
   {
-    "title": "序",
-    "description": "原诗集的序言和旧作目录。",
-    "url": "/posts/poetry-preface/",
-    "tags": [
-      "原创诗",
-      "诗集目录"
-    ],
-    "date": "2022-11-25",
-    "category": "poems",
-    "category_label": "现代诗"
-  },
-  {
-    "title": "Python绘图之樱花树",
-    "description": "用递归分形绘制樱花树的效果记录。",
-    "url": "/posts/python-turtle-cherry-tree/",
-    "tags": [
-      "Python",
-      "Turtle"
-    ],
-    "date": "2022-11-18",
-    "category": "notes",
-    "category_label": "学习笔记"
-  },
-  {
     "title": "Python绘图之纪念碑谷",
     "description": "用 Python turtle 临摹纪念碑谷风格的画面。",
     "url": "/posts/python-turtle-monument-valley/",
@@ -384,42 +399,6 @@
     "category_label": "学习笔记"
   },
   {
-    "title": "Python语法糖之all和any函数",
-    "description": "用全称和存在量词理解 Python 的 all 与 any。",
-    "url": "/posts/python-all-any/",
-    "tags": [
-      "Python",
-      "语法"
-    ],
-    "date": "2022-11-15",
-    "category": "notes",
-    "category_label": "学习笔记"
-  },
-  {
-    "title": "myqr制作二维码",
-    "description": "MyQR 生成静态和动态二维码的命令及参数。",
-    "url": "/posts/myqr-qr-codes/",
-    "tags": [
-      "Python",
-      "二维码"
-    ],
-    "date": "2022-11-11",
-    "category": "notes",
-    "category_label": "学习笔记"
-  },
-  {
-    "title": "Python语法糖之赋值表达式",
-    "description": "记录 Python 海象运算符及其在循环、条件和推导式中的用法。",
-    "url": "/posts/python-assignment-expressions/",
-    "tags": [
-      "Python",
-      "语法"
-    ],
-    "date": "2022-11-11",
-    "category": "notes",
-    "category_label": "学习笔记"
-  },
-  {
     "title": "Python语法糖之match-case",
     "description": "Python 的 match/case 语法、列表和字典模式匹配示例。",
     "url": "/posts/python-match-case/",
@@ -440,42 +419,6 @@
       "Python"
     ],
     "date": "2022-11-06",
-    "category": "notes",
-    "category_label": "学习笔记"
-  },
-  {
-    "title": "conda基础",
-    "description": "记录 Conda 环境、包管理和 Jupyter、VS Code 的设置。",
-    "url": "/posts/conda-basics/",
-    "tags": [
-      "Conda",
-      "Python"
-    ],
-    "date": "2022-11-02",
-    "category": "notes",
-    "category_label": "学习笔记"
-  },
-  {
-    "title": "Markdown emoji",
-    "description": "Markdown 中可直接使用的 Emoji 和短代码对照。",
-    "url": "/posts/markdown-emoji/",
-    "tags": [
-      "Markdown",
-      "Emoji"
-    ],
-    "date": "2022-11-02",
-    "category": "notes",
-    "category_label": "学习笔记"
-  },
-  {
-    "title": "GDB入门",
-    "description": "以 C 程序为例，记录 GDB 的断点、单步执行和变量查看。",
-    "url": "/posts/gdb-basics/",
-    "tags": [
-      "GDB",
-      "C"
-    ],
-    "date": "2022-10-31",
     "category": "notes",
     "category_label": "学习笔记"
   },
@@ -552,12 +495,22 @@
     "category_label": "学习笔记"
   },
   {
+    "title": "错过",
+    "description": "晃悠悠走上站台",
+    "url": "/posts/missed/",
+    "tags": [
+      "蜗牛集"
+    ],
+    "date": "2022-08-11",
+    "category": "poems",
+    "category_label": "现代诗"
+  },
+  {
     "title": "弱冠",
-    "description": "一首写于弱冠之年的诗。",
+    "description": "加冠后踏入风烛残年",
     "url": "/posts/coming-of-age/",
     "tags": [
-      "原创诗",
-      "旧作"
+      "蜗牛集"
     ],
     "date": "2022-07-12",
     "category": "poems",
@@ -565,35 +518,65 @@
   },
   {
     "title": "巨龙",
-    "description": "在晚秋的夕阳下，写一条巨龙。",
+    "description": "晚秋的夕阳如血",
     "url": "/posts/dragon/",
     "tags": [
-      "原创诗",
-      "旧作"
+      "蜗牛集"
     ],
     "date": "2022-07-12",
     "category": "poems",
     "category_label": "现代诗"
   },
   {
+    "title": "五彩缤纷",
+    "description": "光线打在三棱镜上",
+    "url": "/posts/in-many-colors/",
+    "tags": [
+      "蜗牛集"
+    ],
+    "date": "2022-06-30",
+    "category": "poems",
+    "category_label": "现代诗"
+  },
+  {
     "title": "割裂",
-    "description": "写于 2022 年 4 月。",
+    "description": "我丢了头",
     "url": "/posts/fracture/",
     "tags": [
-      "原创诗",
-      "旧作"
+      "蜗牛集"
     ],
     "date": "2022-04-04",
     "category": "poems",
     "category_label": "现代诗"
   },
   {
+    "title": "准备着",
+    "description": "昨日是枕上黄粱",
+    "url": "/posts/getting-ready/",
+    "tags": [
+      "蜗牛集"
+    ],
+    "date": "2021-06-26",
+    "category": "poems",
+    "category_label": "现代诗"
+  },
+  {
+    "title": "等待",
+    "description": "你在等待什么？",
+    "url": "/posts/waiting/",
+    "tags": [
+      "蜗牛集"
+    ],
+    "date": "2021-06-23",
+    "category": "poems",
+    "category_label": "现代诗"
+  },
+  {
     "title": "黑夜",
-    "description": "一首与黑夜对话的诗。",
+    "description": "你何时来的？",
     "url": "/posts/night/",
     "tags": [
-      "原创诗",
-      "旧作"
+      "蜗牛集"
     ],
     "date": "2021-06-19",
     "category": "poems",
@@ -601,23 +584,32 @@
   },
   {
     "title": "告诉我",
-    "description": "以一连串问题写成的诗。",
+    "description": "谁能告诉我",
     "url": "/posts/tell-me/",
     "tags": [
-      "原创诗",
-      "旧作"
+      "蜗牛集"
     ],
     "date": "2021-05-25",
     "category": "poems",
     "category_label": "现代诗"
   },
   {
+    "title": "情书",
+    "description": "你在等些什么呢",
+    "url": "/posts/love-letter/",
+    "tags": [
+      "蜗牛集"
+    ],
+    "date": "2021-05-21",
+    "category": "poems",
+    "category_label": "现代诗"
+  },
+  {
     "title": "挽歌",
-    "description": "写于 2021 年 5 月的一首挽歌。",
+    "description": "什么能够天长地久",
     "url": "/posts/elegy/",
     "tags": [
-      "原创诗",
-      "旧作"
+      "蜗牛集"
     ],
     "date": "2021-05-16",
     "category": "poems",
@@ -625,25 +617,78 @@
   },
   {
     "title": "选择",
-    "description": "从两棵树写到一个路口。",
+    "description": "一棵嫁接的树",
     "url": "/posts/choice/",
     "tags": [
-      "原创诗",
-      "旧作"
+      "蜗牛集"
     ],
     "date": "2021-05-12",
     "category": "poems",
     "category_label": "现代诗"
   },
   {
+    "title": "立夏",
+    "description": "秋冬春夏",
+    "url": "/posts/start-of-summer/",
+    "tags": [
+      "蜗牛集"
+    ],
+    "date": "2021-05-06",
+    "category": "poems",
+    "category_label": "现代诗"
+  },
+  {
+    "title": "无处栖息",
+    "description": "他说他的心无处栖息",
+    "url": "/posts/nowhere-to-perch/",
+    "tags": [
+      "蜗牛集"
+    ],
+    "date": "2021-05-05",
+    "category": "poems",
+    "category_label": "现代诗"
+  },
+  {
     "title": "等一朵花",
-    "description": "我的第一首诗，写于 2021 年春天。",
+    "description": "我等一朵花开",
     "url": "/posts/waiting-for-a-flower/",
     "tags": [
-      "原创诗",
-      "旧作"
+      "蜗牛集"
     ],
     "date": "2021-04-10",
+    "category": "poems",
+    "category_label": "现代诗"
+  },
+  {
+    "title": "序",
+    "description": "月光静静地倾泻下来",
+    "url": "/posts/poetry-preface/",
+    "tags": [
+      "蜗牛集"
+    ],
+    "date": "2021-02-28",
+    "category": "poems",
+    "category_label": "现代诗"
+  },
+  {
+    "title": "梦",
+    "description": "醒了吗",
+    "url": "/posts/dream/",
+    "tags": [
+      "蜗牛集"
+    ],
+    "date": "2021",
+    "category": "poems",
+    "category_label": "现代诗"
+  },
+  {
+    "title": "孤独的事",
+    "description": "我喜欢孤独的事",
+    "url": "/posts/the-lonely-things/",
+    "tags": [
+      "蜗牛集"
+    ],
+    "date": "2021",
     "category": "poems",
     "category_label": "现代诗"
   }

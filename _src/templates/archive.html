@@ -11,7 +11,7 @@
       <h2 id="year-{{ year }}">{{ year }}</h2>
       <ul class="archive-list">
         {% for item in items %}
-          <li><time datetime="{{ item.date }}">{{ item.date[5:] }}</time><a href="{{ item.url }}">{{ item.title }} {{ icon('next') }}</a><span class="post-category">{{ categories[item.category] }}</span></li>
+          <li><time datetime="{{ item.date }}">{{ item.date[5:] or item.date }}</time><a href="{{ item.url }}">{{ item.title }} {{ icon('next') }}</a><span class="post-category">{{ categories[item.category] }}</span></li>
         {% endfor %}
       </ul>
     </section>

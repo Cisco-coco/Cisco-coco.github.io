@@ -1,6 +1,6 @@
 # Cisco 的笔记
 
-许嘉诚的个人博客，收录技术笔记、课程项目、现代诗和随笔。站点由 GitHub Pages 发布。 [访问博客](https://cisco-coco.github.io/)
+Cisco 的个人博客，收录技术笔记、课程项目、现代诗和随笔。站点由 GitHub Pages 发布。 [访问博客](https://cisco-coco.github.io/)
 
 ## 本地构建与预览
 
@@ -33,5 +33,7 @@ tags = ["示例"]
 类别可填 `notes`（学习笔记）、`projects`（项目）、`poems`（现代诗）、`essays`（随笔杂谈）或 `reading`（阅读收藏）。诗作正文中的单换行会保留，空行用于分节。现代诗、随笔杂谈和阅读收藏会自动归入对应栏目。维护旧文时尽量保留文件名，以便旧链接继续可用。
 
 原博客园文章的 `published` 保存原发布时间（例如 `2022-11-25T21:57:00+08:00`），`date` 保存站内排序日期。注明写作日期的诗作采用写作日期排序。旧文章内直接引用的图片和附件放在 `assets/cnblogs/`。标题末尾可用 `{#anchor}` 保留旧目录锚点。
+
+《蜗牛集》诗作使用 `book_order` 按集内顺序呈现。原文只注明年份时，诗作 `date` 可填四位年份。有副题的诗可用 `subtitle`。隐藏的学习笔记及配图保存在 `.github/drafts/`，其中的 README 说明了恢复发布的步骤。
 
 编辑文章或 `_src/templates/` 中的模板后，运行 `python _src/build.py`，并将源码与生成文件一起提交到 `main`。GitHub Pages 从 `main` 根目录发布。RSS、搜索索引和站点地图也由同一命令重新生成。

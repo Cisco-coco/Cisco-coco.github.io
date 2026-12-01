@@ -3,7 +3,7 @@
   <channel>
     <title>Cisco 的笔记</title>
     <link>https://cisco-coco.github.io/</link>
-    <description>许嘉诚的个人博客，收录技术笔记、课程项目、现代诗和随笔。</description>
+    <description>Cisco 的个人博客，收录技术笔记、课程项目、现代诗和随笔。</description>
     <language>zh-CN</language>
     <atom:link href="https://cisco-coco.github.io/feed.xml" rel="self" type="application/rss+xml" />
     <item>
@@ -13,6 +13,46 @@
       <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
       <description>从一页个人介绍开始，重新整理课程资料、项目和写作的入口。</description>
       <category>随笔杂谈</category>
+    </item>
+    <item>
+      <title>饮冰以后</title>
+      <link>https://cisco-coco.github.io/posts/after-drinking-ice/</link>
+      <guid>https://cisco-coco.github.io/posts/after-drinking-ice/</guid>
+      <pubDate>Sun, 12 Jul 2026 00:00:00 GMT</pubDate>
+      <description>发间雪白的栀子花</description>
+      <category>现代诗</category>
+    </item>
+    <item>
+      <title>当天的星光</title>
+      <link>https://cisco-coco.github.io/posts/starlight-that-day/</link>
+      <guid>https://cisco-coco.github.io/posts/starlight-that-day/</guid>
+      <pubDate>Sat, 04 Jul 2026 00:00:00 GMT</pubDate>
+      <description>如果你非要问我</description>
+      <category>现代诗</category>
+    </item>
+    <item>
+      <title>当你抬起头</title>
+      <link>https://cisco-coco.github.io/posts/when-you-look-up/</link>
+      <guid>https://cisco-coco.github.io/posts/when-you-look-up/</guid>
+      <pubDate>Wed, 24 Jun 2026 00:00:00 GMT</pubDate>
+      <description>我曾遇见一位路人</description>
+      <category>现代诗</category>
+    </item>
+    <item>
+      <title>折线</title>
+      <link>https://cisco-coco.github.io/posts/broken-line/</link>
+      <guid>https://cisco-coco.github.io/posts/broken-line/</guid>
+      <pubDate>Thu, 11 Jun 2026 00:00:00 GMT</pubDate>
+      <description>ta 说</description>
+      <category>现代诗</category>
+    </item>
+    <item>
+      <title>我的心</title>
+      <link>https://cisco-coco.github.io/posts/my-heart/</link>
+      <guid>https://cisco-coco.github.io/posts/my-heart/</guid>
+      <pubDate>Tue, 02 Jun 2026 00:00:00 GMT</pubDate>
+      <description>我的心就像是没锁门的房间</description>
+      <category>现代诗</category>
     </item>
     <item>
       <title>一个引人注目的标题</title>
@@ -35,7 +75,7 @@
       <link>https://cisco-coco.github.io/posts/the-most-romantic-poem/</link>
       <guid>https://cisco-coco.github.io/posts/the-most-romantic-poem/</guid>
       <pubDate>Tue, 21 May 2024 06:55:00 GMT</pubDate>
-      <description>一首关于如何写诗的诗。</description>
+      <description>她说</description>
       <category>现代诗</category>
     </item>
     <item>
@@ -43,7 +83,7 @@
       <link>https://cisco-coco.github.io/posts/chimera/</link>
       <guid>https://cisco-coco.github.io/posts/chimera/</guid>
       <pubDate>Sun, 10 Mar 2024 16:48:00 GMT</pubDate>
-      <description>关于梦、红线和奇美拉。</description>
+      <description>不得不折服</description>
       <category>现代诗</category>
     </item>
     <item>
@@ -67,7 +107,7 @@
       <link>https://cisco-coco.github.io/posts/puppy/</link>
       <guid>https://cisco-coco.github.io/posts/puppy/</guid>
       <pubDate>Wed, 06 Dec 2023 01:26:00 GMT</pubDate>
-      <description>写于 2023 年 12 月。</description>
+      <description>脑袋里钻进来小狗</description>
       <category>现代诗</category>
     </item>
     <item>
@@ -175,14 +215,6 @@
       <category>阅读收藏</category>
     </item>
     <item>
-      <title>Python语法糖之解包运算符</title>
-      <link>https://cisco-coco.github.io/posts/python-unpacking/</link>
-      <guid>https://cisco-coco.github.io/posts/python-unpacking/</guid>
-      <pubDate>Mon, 19 Dec 2022 11:16:00 GMT</pubDate>
-      <description>Python 可迭代对象与字典的解包用法。</description>
-      <category>学习笔记</category>
-    </item>
-    <item>
       <title>algorithm2e学习记录</title>
       <link>https://cisco-coco.github.io/posts/latex-algorithm2e/</link>
       <guid>https://cisco-coco.github.io/posts/latex-algorithm2e/</guid>
@@ -195,7 +227,7 @@
       <link>https://cisco-coco.github.io/posts/old-story/</link>
       <guid>https://cisco-coco.github.io/posts/old-story/</guid>
       <pubDate>Wed, 07 Dec 2022 04:02:00 GMT</pubDate>
-      <description>由《灵魂摆渡》中的《旧事》篇改编。</description>
+      <description>走过前尘旧事</description>
       <category>现代诗</category>
     </item>
     <item>
@@ -231,22 +263,6 @@
       <category>学习笔记</category>
     </item>
     <item>
-      <title>序</title>
-      <link>https://cisco-coco.github.io/posts/poetry-preface/</link>
-      <guid>https://cisco-coco.github.io/posts/poetry-preface/</guid>
-      <pubDate>Fri, 25 Nov 2022 14:06:00 GMT</pubDate>
-      <description>原诗集的序言和旧作目录。</description>
-      <category>现代诗</category>
-    </item>
-    <item>
-      <title>Python绘图之樱花树</title>
-      <link>https://cisco-coco.github.io/posts/python-turtle-cherry-tree/</link>
-      <guid>https://cisco-coco.github.io/posts/python-turtle-cherry-tree/</guid>
-      <pubDate>Thu, 17 Nov 2022 16:12:00 GMT</pubDate>
-      <description>用递归分形绘制樱花树的效果记录。</description>
-      <category>学习笔记</category>
-    </item>
-    <item>
       <title>Python绘图之纪念碑谷</title>
       <link>https://cisco-coco.github.io/posts/python-turtle-monument-valley/</link>
       <guid>https://cisco-coco.github.io/posts/python-turtle-monument-valley/</guid>
@@ -263,30 +279,6 @@
       <category>学习笔记</category>
     </item>
     <item>
-      <title>Python语法糖之all和any函数</title>
-      <link>https://cisco-coco.github.io/posts/python-all-any/</link>
-      <guid>https://cisco-coco.github.io/posts/python-all-any/</guid>
-      <pubDate>Tue, 15 Nov 2022 00:26:00 GMT</pubDate>
-      <description>用全称和存在量词理解 Python 的 all 与 any。</description>
-      <category>学习笔记</category>
-    </item>
-    <item>
-      <title>myqr制作二维码</title>
-      <link>https://cisco-coco.github.io/posts/myqr-qr-codes/</link>
-      <guid>https://cisco-coco.github.io/posts/myqr-qr-codes/</guid>
-      <pubDate>Fri, 11 Nov 2022 06:23:00 GMT</pubDate>
-      <description>MyQR 生成静态和动态二维码的命令及参数。</description>
-      <category>学习笔记</category>
-    </item>
-    <item>
-      <title>Python语法糖之赋值表达式</title>
-      <link>https://cisco-coco.github.io/posts/python-assignment-expressions/</link>
-      <guid>https://cisco-coco.github.io/posts/python-assignment-expressions/</guid>
-      <pubDate>Fri, 11 Nov 2022 14:46:00 GMT</pubDate>
-      <description>记录 Python 海象运算符及其在循环、条件和推导式中的用法。</description>
-      <category>学习笔记</category>
-    </item>
-    <item>
       <title>Python语法糖之match-case</title>
       <link>https://cisco-coco.github.io/posts/python-match-case/</link>
       <guid>https://cisco-coco.github.io/posts/python-match-case/</guid>
@@ -300,30 +292,6 @@
       <guid>https://cisco-coco.github.io/posts/pillow/</guid>
       <pubDate>Sun, 06 Nov 2022 02:30:00 GMT</pubDate>
       <description>用 Pillow 读取、变换和合成图片，以及生成 GIF 的笔记。</description>
-      <category>学习笔记</category>
-    </item>
-    <item>
-      <title>conda基础</title>
-      <link>https://cisco-coco.github.io/posts/conda-basics/</link>
-      <guid>https://cisco-coco.github.io/posts/conda-basics/</guid>
-      <pubDate>Tue, 01 Nov 2022 16:06:00 GMT</pubDate>
-      <description>记录 Conda 环境、包管理和 Jupyter、VS Code 的设置。</description>
-      <category>学习笔记</category>
-    </item>
-    <item>
-      <title>Markdown emoji</title>
-      <link>https://cisco-coco.github.io/posts/markdown-emoji/</link>
-      <guid>https://cisco-coco.github.io/posts/markdown-emoji/</guid>
-      <pubDate>Wed, 02 Nov 2022 03:51:00 GMT</pubDate>
-      <description>Markdown 中可直接使用的 Emoji 和短代码对照。</description>
-      <category>学习笔记</category>
-    </item>
-    <item>
-      <title>GDB入门</title>
-      <link>https://cisco-coco.github.io/posts/gdb-basics/</link>
-      <guid>https://cisco-coco.github.io/posts/gdb-basics/</guid>
-      <pubDate>Mon, 31 Oct 2022 09:52:00 GMT</pubDate>
-      <description>以 C 程序为例，记录 GDB 的断点、单步执行和变量查看。</description>
       <category>学习笔记</category>
     </item>
     <item>
@@ -375,11 +343,19 @@
       <category>学习笔记</category>
     </item>
     <item>
+      <title>错过</title>
+      <link>https://cisco-coco.github.io/posts/missed/</link>
+      <guid>https://cisco-coco.github.io/posts/missed/</guid>
+      <pubDate>Thu, 11 Aug 2022 00:00:00 GMT</pubDate>
+      <description>晃悠悠走上站台</description>
+      <category>现代诗</category>
+    </item>
+    <item>
       <title>弱冠</title>
       <link>https://cisco-coco.github.io/posts/coming-of-age/</link>
       <guid>https://cisco-coco.github.io/posts/coming-of-age/</guid>
       <pubDate>Tue, 22 Nov 2022 10:18:00 GMT</pubDate>
-      <description>一首写于弱冠之年的诗。</description>
+      <description>加冠后踏入风烛残年</description>
       <category>现代诗</category>
     </item>
     <item>
@@ -387,7 +363,15 @@
       <link>https://cisco-coco.github.io/posts/dragon/</link>
       <guid>https://cisco-coco.github.io/posts/dragon/</guid>
       <pubDate>Fri, 25 Nov 2022 13:31:00 GMT</pubDate>
-      <description>在晚秋的夕阳下，写一条巨龙。</description>
+      <description>晚秋的夕阳如血</description>
+      <category>现代诗</category>
+    </item>
+    <item>
+      <title>五彩缤纷</title>
+      <link>https://cisco-coco.github.io/posts/in-many-colors/</link>
+      <guid>https://cisco-coco.github.io/posts/in-many-colors/</guid>
+      <pubDate>Thu, 30 Jun 2022 00:00:00 GMT</pubDate>
+      <description>光线打在三棱镜上</description>
       <category>现代诗</category>
     </item>
     <item>
@@ -395,7 +379,23 @@
       <link>https://cisco-coco.github.io/posts/fracture/</link>
       <guid>https://cisco-coco.github.io/posts/fracture/</guid>
       <pubDate>Fri, 25 Nov 2022 13:40:00 GMT</pubDate>
-      <description>写于 2022 年 4 月。</description>
+      <description>我丢了头</description>
+      <category>现代诗</category>
+    </item>
+    <item>
+      <title>准备着</title>
+      <link>https://cisco-coco.github.io/posts/getting-ready/</link>
+      <guid>https://cisco-coco.github.io/posts/getting-ready/</guid>
+      <pubDate>Sat, 26 Jun 2021 00:00:00 GMT</pubDate>
+      <description>昨日是枕上黄粱</description>
+      <category>现代诗</category>
+    </item>
+    <item>
+      <title>等待</title>
+      <link>https://cisco-coco.github.io/posts/waiting/</link>
+      <guid>https://cisco-coco.github.io/posts/waiting/</guid>
+      <pubDate>Wed, 23 Jun 2021 00:00:00 GMT</pubDate>
+      <description>你在等待什么？</description>
       <category>现代诗</category>
     </item>
     <item>
@@ -403,7 +403,7 @@
       <link>https://cisco-coco.github.io/posts/night/</link>
       <guid>https://cisco-coco.github.io/posts/night/</guid>
       <pubDate>Fri, 25 Nov 2022 13:44:00 GMT</pubDate>
-      <description>一首与黑夜对话的诗。</description>
+      <description>你何时来的？</description>
       <category>现代诗</category>
     </item>
     <item>
@@ -411,7 +411,15 @@
       <link>https://cisco-coco.github.io/posts/tell-me/</link>
       <guid>https://cisco-coco.github.io/posts/tell-me/</guid>
       <pubDate>Fri, 25 Nov 2022 13:49:00 GMT</pubDate>
-      <description>以一连串问题写成的诗。</description>
+      <description>谁能告诉我</description>
+      <category>现代诗</category>
+    </item>
+    <item>
+      <title>情书</title>
+      <link>https://cisco-coco.github.io/posts/love-letter/</link>
+      <guid>https://cisco-coco.github.io/posts/love-letter/</guid>
+      <pubDate>Fri, 21 May 2021 00:00:00 GMT</pubDate>
+      <description>你在等些什么呢</description>
       <category>现代诗</category>
     </item>
     <item>
@@ -419,7 +427,7 @@
       <link>https://cisco-coco.github.io/posts/elegy/</link>
       <guid>https://cisco-coco.github.io/posts/elegy/</guid>
       <pubDate>Tue, 22 Nov 2022 10:04:00 GMT</pubDate>
-      <description>写于 2021 年 5 月的一首挽歌。</description>
+      <description>什么能够天长地久</description>
       <category>现代诗</category>
     </item>
     <item>
@@ -427,7 +435,23 @@
       <link>https://cisco-coco.github.io/posts/choice/</link>
       <guid>https://cisco-coco.github.io/posts/choice/</guid>
       <pubDate>Fri, 25 Nov 2022 13:53:00 GMT</pubDate>
-      <description>从两棵树写到一个路口。</description>
+      <description>一棵嫁接的树</description>
+      <category>现代诗</category>
+    </item>
+    <item>
+      <title>立夏</title>
+      <link>https://cisco-coco.github.io/posts/start-of-summer/</link>
+      <guid>https://cisco-coco.github.io/posts/start-of-summer/</guid>
+      <pubDate>Thu, 06 May 2021 00:00:00 GMT</pubDate>
+      <description>秋冬春夏</description>
+      <category>现代诗</category>
+    </item>
+    <item>
+      <title>无处栖息</title>
+      <link>https://cisco-coco.github.io/posts/nowhere-to-perch/</link>
+      <guid>https://cisco-coco.github.io/posts/nowhere-to-perch/</guid>
+      <pubDate>Wed, 05 May 2021 00:00:00 GMT</pubDate>
+      <description>他说他的心无处栖息</description>
       <category>现代诗</category>
     </item>
     <item>
@@ -435,7 +459,29 @@
       <link>https://cisco-coco.github.io/posts/waiting-for-a-flower/</link>
       <guid>https://cisco-coco.github.io/posts/waiting-for-a-flower/</guid>
       <pubDate>Fri, 25 Nov 2022 13:57:00 GMT</pubDate>
-      <description>我的第一首诗，写于 2021 年春天。</description>
+      <description>我等一朵花开</description>
+      <category>现代诗</category>
+    </item>
+    <item>
+      <title>序</title>
+      <link>https://cisco-coco.github.io/posts/poetry-preface/</link>
+      <guid>https://cisco-coco.github.io/posts/poetry-preface/</guid>
+      <pubDate>Fri, 25 Nov 2022 14:06:00 GMT</pubDate>
+      <description>月光静静地倾泻下来</description>
+      <category>现代诗</category>
+    </item>
+    <item>
+      <title>梦</title>
+      <link>https://cisco-coco.github.io/posts/dream/</link>
+      <guid>https://cisco-coco.github.io/posts/dream/</guid>
+      <description>醒了吗</description>
+      <category>现代诗</category>
+    </item>
+    <item>
+      <title>孤独的事</title>
+      <link>https://cisco-coco.github.io/posts/the-lonely-things/</link>
+      <guid>https://cisco-coco.github.io/posts/the-lonely-things/</guid>
+      <description>我喜欢孤独的事</description>
       <category>现代诗</category>
     </item>
   </channel>

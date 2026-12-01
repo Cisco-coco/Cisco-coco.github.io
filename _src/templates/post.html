@@ -14,20 +14,23 @@
     <header class="page-heading article-heading">
       <div class="post-meta"><time datetime="{{ post.date }}">{{ post.date }}</time><span class="meta-dot" aria-hidden="true"></span><span class="post-category">{{ categories[post.category] }}</span></div>
       <h1>{{ post.title }}</h1>
+      {% if post.subtitle %}<p>{{ post.subtitle }}</p>{% endif %}
+      {% if post.category != 'poems' %}
       <p>{{ post.description }}</p>
       {% if post.published %}<p class="publication-note">原发布于博客园 · <time datetime="{{ post.published.isoformat() }}">{{ post.published.date().isoformat() }}</time></p>{% endif %}
+      {% endif %}
     </header>
     <div class="prose{% if post.category == 'poems' %} verse{% endif %}">{{ post.body }}</div>
-    {% if post.tags %}
+    {% if post.tags and post.category != 'poems' %}
     <ul class="tags" aria-label="文章标签">
       {% for tag in post.tags %}<li>{{ tag }}</li>{% endfor %}
     </ul>
     {% endif %}
   </article>
-  {% if newer_post or older_post %}
+  {% if previous_post or next_post %}
   <nav class="article-nav" aria-label="相邻文章">
-    {% if newer_post %}<a href="{{ newer_post.url }}"><span>{{ icon('back') }} 较新</span>{{ newer_post.title }}</a>{% endif %}
-    {% if older_post %}<a href="{{ older_post.url }}"><span>较早 {{ icon('next') }}</span>{{ older_post.title }}</a>{% endif %}
+    {% if previous_post %}<a href="{{ previous_post.url }}"><span>{{ icon('back') }} {{ '上一篇' if post.book_order is not none else '较新' }}</span>{{ previous_post.title }}</a>{% endif %}
+    {% if next_post %}<a href="{{ next_post.url }}"><span>{{ '下一篇' if post.book_order is not none else '较早' }} {{ icon('next') }}</span>{{ next_post.title }}</a>{% endif %}
   </nav>
   {% endif %}
 </main>

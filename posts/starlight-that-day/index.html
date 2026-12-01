@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="MyQR 生成静态和动态二维码的命令及参数。">
-  <title>myqr制作二维码 · Cisco 的笔记</title>
-<link rel="canonical" href="https://cisco-coco.github.io/posts/myqr-qr-codes/">  <meta property="og:site_name" content="Cisco 的笔记">
-  <meta property="og:title" content="myqr制作二维码 · Cisco 的笔记">
-  <meta property="og:description" content="MyQR 生成静态和动态二维码的命令及参数。">
+  <meta name="description" content="如果你非要问我">
+  <title>当天的星光 · Cisco 的笔记</title>
+<link rel="canonical" href="https://cisco-coco.github.io/posts/starlight-that-day/">  <meta property="og:site_name" content="Cisco 的笔记">
+  <meta property="og:title" content="当天的星光 · Cisco 的笔记">
+  <meta property="og:description" content="如果你非要问我">
   <meta property="og:type" content="article">
-<meta property="og:url" content="https://cisco-coco.github.io/posts/myqr-qr-codes/">  <meta property="og:image" content="https://cisco-coco.github.io/assets/mountain-mist.webp">
+<meta property="og:url" content="https://cisco-coco.github.io/posts/starlight-that-day/">  <meta property="og:image" content="https://cisco-coco.github.io/assets/mountain-mist.webp">
   <link rel="alternate" type="application/rss+xml" title="Cisco 的笔记" href="/feed.xml">
   <link rel="icon" type="image/png" href="/assets/favicon.png">
   <script>
@@ -51,72 +51,52 @@
     </div>
   </header>
 <main id="main" class="shell reading-page">
-  <a class="text-link back-link" href="/archive/"><svg class="" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <a class="text-link back-link" href="/poetry/"><svg class="" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
 <path d="M19 12H5m5-5-5 5 5 5"/>
 </svg>
- 文章归档</a>
+ 现代诗</a>
   <article>
     <header class="page-heading article-heading">
-      <div class="post-meta"><time datetime="2022-11-11">2022-11-11</time><span class="meta-dot" aria-hidden="true"></span><span class="post-category">学习笔记</span></div>
-      <h1>myqr制作二维码</h1>
-      <p>MyQR 生成静态和动态二维码的命令及参数。</p>
-<p class="publication-note">原发布于博客园 · <time datetime="2022-11-11T14:23:00+08:00">2022-11-11</time></p>    </header>
-    <div class="prose"><p>目录</p>
-<ul>
-<li><a href="#download">download</a></li>
-<li><a href="#static-qrcode">static qrcode</a></li>
-<li><a href="#dynamic-qrcode">dynamic qrcode</a></li>
-<li><a href="#details">details</a></li>
-</ul>
-<h2 id="download">download</h2>
-<p><a href="https://github.com/x-hw/amazing-qr#usage">myqr</a>支持生成静态、动态二维码，它不是python的标准库，需要自行下载。</p>
-<pre><code class="language-shell">pip install myqr
-# or
-conda install myqr
-</code></pre>
-<h2 id="static-qrcode">static qrcode</h2>
-<pre><code class="language-python">from MyQR import myqr
-myqr.run(words=&quot;https://www.bilibili.com/&quot;,version=6,picture=&quot;./img/2233.png&quot;,
-		colorized=True,save_name=&quot;bilibili.png&quot;,save_dir=&quot;./img/&quot;)
-</code></pre>
-<p>我们可以这样立即查看</p>
-<pre><code class="language-python">import matplotlib.image as imgplt
-import matplotlib.pyplot as plt
-x = imgplt.imread(&quot;./img/bilibili.png&quot;)
-plt.axis('off')
-plt.imshow(x)
-</code></pre>
-<h2 id="dynamic-qrcode">dynamic qrcode</h2>
-<p>方法和静态图片差不多</p>
-<pre><code class="language-python">from MyQR import myqr
-myqr.run(words=&quot;https://www.ustc.edu.cn/&quot;,version=6,picture=&quot;./img/三团.gif&quot;,
-		colorized=True,save_name=&quot;santuan.gif&quot;,save_dir=&quot;./img/&quot;)
-</code></pre>
-<h2 id="details">details</h2>
-<p>reference:<a href="https://blog.csdn.net/Time_D/article/details/88822258">Python入门（十八）：MyQR 二维码制作</a></p>
-<ul>
-<li><code>words</code>: 二维码内容，链接或者句子</li>
-<li><code>version</code>: 二维码大小，范围为[1,40]</li>
-<li><code>level</code>: 二维码纠错级别，范围为{L,M,Q,H}，H为最高级，默认。</li>
-<li><code>picture</code>: 自定义二维码背景图，支持格式为 .jpg，.png，.bmp，.gif，默认为黑白色</li>
-<li><code>colorized</code>: 二维码背景颜色，默认为 False，即黑白色</li>
-<li><code>contrast</code>: 对比度，值越高对比度越高，默认为 1.0</li>
-<li><code>brightness</code>: 亮度，值越高亮度越高，默认为 1.0，值常和对比度相同</li>
-<li><code>save_name</code>: 二维码名称，默认为 qrcode.png</li>
-<li><code>save_dir</code>: 二维码路径，默认为程序工作路径</li>
-</ul>
+      <div class="post-meta"><time datetime="2026-07-04">2026-07-04</time><span class="meta-dot" aria-hidden="true"></span><span class="post-category">现代诗</span></div>
+      <h1>当天的星光</h1>
+    </header>
+    <div class="prose verse"><p>如果你非要问我<br />
+和星星有什么区别<br />
+我只能告诉你——</p>
+<p>我也曾是它们的一员<br />
+终究也会回到它们之中</p>
+<p>我来人间一趟<br />
+借了一双好奇的眼睛<br />
+和一颗会哭泣的心<br />
+想把这短暂的一生<br />
+走得灿烂一些</p>
+<p>你噗嗤一笑<br />
+对我的物质决定论不以为然<br />
+问我<br />
+若是你吃下我一块肉<br />
+是否也算得到我的一部分？</p>
+<p>我想了想<br />
+摇头说<br />
+那不算</p>
+<p>应该是多年以后<br />
+在某个风声很轻的夜里<br />
+你忽然抬起头<br />
+满天星光灿烂<br />
+它们安静地注视着你<br />
+而你想起我<br />
+想起我颤抖的嘴唇<br />
+和眼角浮动的泪光<br />
+就像旅行了很久很久的星光<br />
+终于落进你眼中</p>
+<p>你低下头<br />
+我也不再说话</p>
 </div>
-    <ul class="tags" aria-label="文章标签">
-<li>Python</li><li>二维码</li>    </ul>
   </article>
   <nav class="article-nav" aria-label="相邻文章">
-<a href="/posts/python-all-any/"><span><svg class="" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<a href="/posts/when-you-look-up/"><span><svg class="" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
 <path d="M19 12H5m5-5-5 5 5 5"/>
 </svg>
- 较新</span>Python语法糖之all和any函数</a><a href="/posts/python-assignment-expressions/"><span>较早 <svg class="" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-<path d="M5 12h14m-5-5 5 5-5 5"/>
-</svg>
-</span>Python语法糖之赋值表达式</a>  </nav>
+ 上一篇</span>当你抬起头</a>  </nav>
 </main>
   <footer class="site-footer">
     <div class="shell footer-inner">

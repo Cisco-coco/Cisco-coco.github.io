@@ -18,13 +18,13 @@ SOURCE = Path(__file__).resolve().parent
 ROOT = SOURCE.parent
 SITE_URL = "https://cisco-coco.github.io"
 SITE_TITLE = "Cisco 的笔记"
-SITE_DESCRIPTION = "许嘉诚的个人博客，收录技术笔记、课程项目、现代诗和随笔。"
+SITE_DESCRIPTION = "Cisco 的个人博客，收录技术笔记、课程项目、现代诗和随笔。"
 CATEGORIES = {
     "notes": "学习笔记", "projects": "项目", "poems": "现代诗",
     "essays": "随笔杂谈", "reading": "阅读收藏",
 }
 COLLECTIONS = {
-    "poems": ("/poetry/", "Cisco 的原创现代诗。诗作按写作日期排列。", "poems"),
+    "poems": ("/poetry/", "《蜗牛集》诗作，按诗集原有顺序排列。", "poems"),
     "essays": ("/essays/", "日常观察、阅读与思考。", "essays"),
     "reading": ("/reading/", "在博客园收藏过的诗歌和技术文章，附作者与来源。", "archive"),
 }
@@ -59,6 +59,8 @@ class Post:
     tags: list[str]
     body: Markup
     published: datetime | None
+    subtitle: str
+    book_order: int | None
 
     @property
     def url(self) -> str:
@@ -83,11 +85,23 @@ def read_post(path: Path) -> Post:
             raise ValueError(f"{path.name}: {key} must be non-empty text")
     if fields["category"] not in CATEGORIES:
         raise ValueError(f"{path.name}: category must be one of {', '.join(CATEGORIES)}")
-    if type(fields.get("date")) is not date:
-        raise ValueError(f"{path.name}: date must be an unquoted YYYY-MM-DD")
+    written = fields.get("date")
+    is_poem = fields["category"] == "poems"
+    if type(written) is date:
+        date_text = written.isoformat()
+    elif is_poem and type(written) is int and 1000 <= written <= 9999:
+        date_text = str(written)
+    else:
+        raise ValueError(f"{path.name}: date must be an unquoted YYYY-MM-DD, or YYYY for a poem")
     published = fields.get("published")
     if published is not None and (not isinstance(published, datetime) or published.utcoffset() is None):
         raise ValueError(f"{path.name}: published must be an offset-aware TOML date-time")
+    subtitle = fields.get("subtitle", "")
+    if not isinstance(subtitle, str):
+        raise ValueError(f"{path.name}: subtitle must be text")
+    book_order = fields.get("book_order")
+    if book_order is not None and (not is_poem or type(book_order) is not int or book_order < 0):
+        raise ValueError(f"{path.name}: book_order must be a non-negative integer for a poem")
 
     tags = fields.get("tags", [])
     if not isinstance(tags, list) or any(not isinstance(tag, str) or not tag.strip() for tag in tags):
@@ -95,16 +109,18 @@ def read_post(path: Path) -> Post:
     if not markdown.strip():
         raise ValueError(f"{path.name}: expected Markdown content")
 
-    renderer = VERSE_MARKDOWN if fields["category"] == "poems" else MARKDOWN
+    renderer = VERSE_MARKDOWN if is_poem else MARKDOWN
     return Post(
         slug=path.stem,
         title=fields["title"].strip(),
-        date=fields["date"].isoformat(),
+        date=date_text,
         description=fields["description"].strip(),
         category=fields["category"],
         tags=list(dict.fromkeys(tag.strip() for tag in tags)),
         body=Markup(renderer.render(markdown)),
         published=published,
+        subtitle=subtitle.strip(),
+        book_order=book_order,
     )
 
 
@@ -124,11 +140,14 @@ def make_feed(posts: list[Post]) -> str:
     for post in posts:
         item = ET.SubElement(channel, "item")
         absolute_url = SITE_URL + post.url
-        published = post.published or datetime.combine(date.fromisoformat(post.date), time.min, timezone.utc)
+        published = post.published
+        if published is None and len(post.date) == 10:
+            published = datetime.combine(date.fromisoformat(post.date), time.min, timezone.utc)
         ET.SubElement(item, "title").text = post.title
         ET.SubElement(item, "link").text = absolute_url
         ET.SubElement(item, "guid").text = absolute_url
-        ET.SubElement(item, "pubDate").text = format_datetime(published.astimezone(timezone.utc), usegmt=True)
+        if published is not None:
+            ET.SubElement(item, "pubDate").text = format_datetime(published.astimezone(timezone.utc), usegmt=True)
         ET.SubElement(item, "description").text = post.description
         ET.SubElement(item, "category").text = CATEGORIES[post.category]
     return xml_text(root)
@@ -168,6 +187,8 @@ def generate(posts: list[Post]) -> dict[str, str]:
         lstrip_blocks=True,
     )
     year_groups = [(year, list(group)) for year, group in groupby(posts, key=lambda post: post.date[:4])]
+    book = sorted((post for post in posts if post.book_order is not None), key=lambda post: post.book_order)
+    book_positions = {post.slug: index for index, post in enumerate(book)}
 
     def render(template, url, title, description, active_page="", **context):
         return env.get_template(template).render(
@@ -185,7 +206,7 @@ def generate(posts: list[Post]) -> dict[str, str]:
     output = {
         "index.html": render("home.html", "/", SITE_TITLE, SITE_DESCRIPTION, "home"),
         "archive/index.html": render("archive.html", "/archive/", f"归档 · {SITE_TITLE}", "按日期浏览所有文章。", "archive"),
-        "about/index.html": render("about.html", "/about/", f"关于 · {SITE_TITLE}", "关于许嘉诚和这个博客。", "about"),
+        "about/index.html": render("about.html", "/about/", f"关于 · {SITE_TITLE}", "关于 Cisco 和这个博客。", "about"),
         "404.html": render("404.html", "", f"页面未找到 · {SITE_TITLE}", "这个页面无法访问。"),
         "feed.xml": make_feed(posts),
         "sitemap.xml": make_sitemap(posts),
@@ -194,22 +215,36 @@ def generate(posts: list[Post]) -> dict[str, str]:
     }
     for key, (url, description, active_page) in COLLECTIONS.items():
         title = CATEGORIES[key]
+        collection_posts = [post for post in posts if post.category == key]
+        collection_groups = [(None, collection_posts)]
+        if key == "poems" and book:
+            collection_groups = [(year, list(group)) for year, group in groupby(
+                book, key=lambda post: post.date[:4] if post.book_order else None
+            )]
+            other_poems = [post for post in collection_posts if post.book_order is None]
+            if other_poems:
+                collection_groups.append(("其他诗作", other_poems))
         output[url.lstrip("/") + "index.html"] = render(
             "collection.html", url, f"{title} · {SITE_TITLE}", description, active_page,
             collection_key=key,
             collection_title=title,
             collection_description=description,
-            collection_posts=[post for post in posts if post.category == key],
+            collection_groups=collection_groups,
         )
     for index, post in enumerate(posts):
+        reading_order = posts
+        reading_index = index
+        if post.book_order is not None:
+            reading_order = book
+            reading_index = book_positions[post.slug]
         page = render(
             "post.html",
             post.url,
             f"{post.title} · {SITE_TITLE}",
             post.description,
             post=post,
-            newer_post=posts[index - 1] if index else None,
-            older_post=posts[index + 1] if index + 1 < len(posts) else None,
+            previous_post=reading_order[reading_index - 1] if reading_index else None,
+            next_post=reading_order[reading_index + 1] if reading_index + 1 < len(reading_order) else None,
         )
         output[post.url.lstrip("/") + "index.html"] = page.rstrip() + "\n" + GENERATED_POST
     return output
@@ -231,10 +266,10 @@ def main() -> int:
     parser.add_argument("--check", action="store_true", help="Check that the generated files are current.")
     args = parser.parse_args()
     try:
-        posts = [read_post(path) for path in (SOURCE / "posts").glob("*.md")]
+        posts = [read_post(path) for path in sorted((SOURCE / "posts").glob("*.md"))]
     except ValueError as exc:
         parser.error(str(exc))
-    posts.sort(key=lambda post: (-date.fromisoformat(post.date).toordinal(), post.slug))
+    posts.sort(key=lambda post: post.date, reverse=True)
     output = generate(posts)
     stale = stale_posts(output)
 
