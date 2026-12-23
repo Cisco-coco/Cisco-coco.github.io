@@ -1,0 +1,133 @@
+/* The picker shares the site's paper, ink and focus styles. */
+.header-actions { position: relative; }
+.season-trigger[aria-expanded="true"] { background: var(--green-surface); color: var(--green); border-color: var(--green); }
+#season-panel {
+  position: absolute;
+  z-index: 12;
+  top: calc(100% + 10px);
+  right: 0;
+  width: min(292px, calc(100vw - 36px));
+  padding: 15px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  background: var(--reading-paper);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  box-shadow: 0 12px 32px var(--shadow), 0 2px 6px var(--shadow);
+}
+.season-heading { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px; }
+.season-heading strong { font: 700 1.05rem/1.5 var(--serif); }
+.season-status { font-size: .75rem; color: var(--muted); }
+#season-panel button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 74px;
+  padding: 0;
+  font-size: .8125rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: transparent;
+}
+#season-panel :is([data-season="auto"], [data-season="off"]) { grid-column: span 2; flex-direction: row; min-height: 40px; }
+#season-panel :is([data-season="auto"], [data-season="off"]) svg { width: 16px; height: 16px; }
+#season-panel button:hover { background: var(--panel); }
+#season-panel [aria-pressed="true"] { color: var(--green); background: var(--green-surface); border-color: var(--green); font-weight: 650; }
+[data-season="spring"] svg { color: #bb5169; }
+[data-season="summer"] svg { color: #367985; }
+[data-season="autumn"] svg { color: #ab5721; }
+[data-season="winter"] svg { color: #4c71a1; }
+[data-theme="dark"] [data-season="spring"] svg { color: #ffa9bf; }
+[data-theme="dark"] [data-season="summer"] svg { color: #80d2cb; }
+[data-theme="dark"] [data-season="autumn"] svg { color: #f4ae61; }
+[data-theme="dark"] [data-season="winter"] svg { color: #a9d8ff; }
+@media (max-width: 760px) {
+  .search-trigger { width: 38px; padding: 0; }
+  .search-trigger span { display: none; }
+}
+@media (max-width: 335px) {
+  .header-actions { gap: 5px; }
+  .brand { gap: 6px; }
+}
+@media print { .season-control, .season-field { display: none !important; } }
+
+/* The two fixed strips end at the main column. A third sits inside the photo. */
+body { isolation: isolate; }
+.season-field {
+  position: fixed;
+  inset-block: 0;
+  overflow: hidden;
+  z-index: -1;
+  pointer-events: none;
+  user-select: none;
+  contain: strict;
+}
+.season-left { left: 0; }
+.season-right { right: 0; }
+.cover .season-field { position: absolute; inset: 0; z-index: auto; }
+.season-field > * {
+  position: absolute;
+  top: -32px;
+  width: var(--size);
+  height: var(--size);
+  opacity: var(--alpha);
+  animation: season-fall var(--time) linear var(--delay) infinite;
+}
+@keyframes season-fall {
+  from { translate: 0 0; }
+  to { translate: var(--drift) var(--travel); }
+}
+@keyframes season-flutter {
+  0%, 100% { transform: translateX(calc(-1 * var(--sway))) rotate(-32deg) scaleX(.88); }
+  28% { transform: translateX(0) rotate(32deg) scaleX(.35); }
+  52% { transform: translateX(var(--sway)) rotate(106deg) scaleX(1); }
+  77% { transform: translateX(0) rotate(48deg) scaleX(.63); }
+}
+@keyframes season-float {
+  from { transform: translateX(calc(-1 * var(--sway))) rotate(0); }
+  to { transform: translateX(var(--sway)) rotate(95deg); }
+}
+
+.season-field:is(.spring, .autumn) > * {
+  background: center / contain no-repeat;
+  animation: season-fall var(--time) linear var(--delay) infinite,
+             season-flutter var(--period) ease-in-out var(--delay) infinite;
+}
+.season-field.spring > * {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3ClinearGradient id='p' x1='0' y1='0' x2='.65' y2='1'%3E%3Cstop stop-color='%23ffe0df'/%3E%3Cstop offset='.65' stop-color='%23f192a8'/%3E%3Cstop offset='1' stop-color='%23cb557b'/%3E%3C/linearGradient%3E%3Cpath fill='url(%23p)' stroke='%23dd728b' stroke-width='.55' d='M12 22C3 17 1 4 9 2l2 3 2-3c10 0 10 14-1 20Z'/%3E%3Cpath fill='%23fff3eb' opacity='.52' d='M11 20Q6 11 10 5q-1 7 1 15'/%3E%3C/svg%3E");
+}
+.season-field.spring > :nth-child(3n) { filter: hue-rotate(16deg) saturate(1.18); }
+.season-field.autumn > * {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23dc7734' d='M16 25 5 22l2-2-6-7 6 1 1-4 5 5-2-10 3 2 2-6 3 6 3-2-2 10 5-5 1 4 5-1-6 7 2 2Z'/%3E%3Cpath fill='%23af4126' d='M16 25V1l3 6 3-2-2 10 5-5 1 4 5-1-6 7 2 2Z'/%3E%3Cpath fill='none' stroke='%2390452a' stroke-width='1.25' d='M17 31q-2-5-1-22m0 14-8-7m8 7 8-7'/%3E%3C/svg%3E");
+}
+.season-field.autumn > :nth-child(even) {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23e7a126' d='M5 19Q0 4 21 2 19 22 5 19'/%3E%3Cpath fill='%23f7c85d' d='M5 19Q0 4 21 2Z'/%3E%3Cpath stroke='%23a05818' stroke-width='.85' fill='none' d='M2 23Q9 13 18 6m-8 8V8m0 6h6'/%3E%3C/svg%3E");
+}
+
+.season-field.summer { color: #386d88; }
+[data-theme="dark"] .season-field.summer, .cover .season-field.summer { color: #cbebff; }
+.season-field.summer > * {
+  width: 1.1px;
+  background: linear-gradient(transparent, currentColor);
+  border-radius: 50%;
+}
+.season-field.winter > * {
+  color: #82a4c2;
+  animation: season-fall var(--time) linear var(--delay) infinite,
+             season-float var(--period) ease-in-out var(--delay) infinite alternate;
+}
+.season-field.winter > span {
+  border-radius: 50%;
+  background: radial-gradient(circle at 42% 38%, white 20%, #c5dfed 47%, #779cb9 78%);
+  box-shadow: 0 0 3px #6b97ae66;
+}
+[data-theme="dark"] .season-field.winter > *, .cover .season-field.winter > * { color: #e7f6ff; }
+[data-theme="dark"] .season-field.winter > span, .cover .season-field.winter > span {
+  background: #f1fbff;
+  box-shadow: 0 0 5px #d7efff8c;
+}
+.season-field.winter > :nth-child(5n + 2) { filter: blur(.8px); }
+.season-field.paused > * { animation-play-state: paused; }
